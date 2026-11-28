@@ -20,6 +20,7 @@ import '@/styles/profile-settings.css';
 import '@/styles/profile-sheet.css';
 import '@/styles/landing-download.css';
 import '@/styles/rail-popover.css';
+import '@/styles/social-login.css';
 import '@/styles/theme-fixes.css';
 import { PreferencesProvider } from '@/components/shell/preferences';
 import { MicGateProvider } from '@/components/call/mic-gate';

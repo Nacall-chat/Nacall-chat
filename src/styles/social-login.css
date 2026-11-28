@@ -1,0 +1,22 @@
+/* Entrar com Google/Facebook (auth.tsx) e primeiro acesso para escolher o nick (nick-setup.tsx).
+   As cores dos botões seguem o guia de marca de cada provedor; o resto usa os tokens do NACALL. */
+.social-login{display:flex;flex-direction:column;gap:10px;margin:4px 0 2px}
+.social-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;transition:filter 140ms ease,transform 140ms ease}
+.social-button:hover:not(:disabled){filter:brightness(.96)}
+.social-button:active:not(:disabled){transform:translateY(1px)}
+.social-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.social-button:disabled{opacity:.6;cursor:progress}
+.social-button svg{flex-shrink:0}
+.social-button.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0}
+.social-button.facebook{background:#1877f2;color:#fff;border:1px solid #1877f2}
+.social-divider{display:flex;align-items:center;gap:12px;margin-top:6px;color:var(--faint);font-size:12px}
+.social-divider::before,.social-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.social-login .form-feedback{margin:0}
+
+.nick-setup{display:flex;justify-content:center;padding:40px 20px 60px}
+.nick-setup .auth-card{width:min(470px,100%)}
+.nick-who{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.nick-who img,.nick-initial{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.nick-initial{display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--accent);font-weight:800;font-size:18px}
+.nick-who div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nick-who small{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-size:12px;overflow-wrap:anywhere}
