@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import { AccessToken, TrackSource } from 'livekit-server-sdk';
-import {roomSnapshots} from '@/lib/livekit-rooms';
+import {roomSnapshots} from '@/lib/server/livekit-rooms';
 import { tokenSchema } from '@/lib/validation';
-import { emailPending, hasVerifiedFactor, jwtClaims } from '@/lib/auth-server';
+import { emailPending, hasVerifiedFactor, jwtClaims } from '@/lib/server/auth-server';
 export const runtime = 'nodejs';
 export async function POST(request: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

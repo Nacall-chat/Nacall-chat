@@ -1,6 +1,6 @@
 // O Asaas devolve quem passou pelo checkout para /?checkout=pending|canceled|expired (ver checkoutBody em asaas-server.ts).
 // Sem ler esse parâmetro, a pessoa caía em Amigos sem saber o que aconteceu com o pagamento.
-export type CheckoutReturn='pending'|'canceled'|'expired';
+type CheckoutReturn='pending'|'canceled'|'expired';
 
 export function checkoutReturn(raw:string|null|undefined):CheckoutReturn|null{
  return raw==='pending'||raw==='canceled'||raw==='expired'?raw:null;

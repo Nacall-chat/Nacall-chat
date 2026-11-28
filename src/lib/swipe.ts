@@ -3,7 +3,7 @@
  * - arrastar para a direita abre; para a esquerda fecha;
  * - só vale um arrasto claramente horizontal, rápido o bastante e longo o bastante (rolar a tela para cima e para baixo não abre nada).
  */
-export type Swipe = 'open' | 'close' | null;
+type Swipe = 'open' | 'close' | null;
 
 export const SWIPE_MIN_DISTANCE = 64;
 export const SWIPE_MAX_MS = 700;

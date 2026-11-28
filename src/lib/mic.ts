@@ -1,5 +1,5 @@
 /** Microfone e saída de áudio escolhidos pela pessoa: preferência salva neste navegador e regras da janela de permissão. */
-export type MicPermission = 'granted' | 'prompt' | 'denied' | 'unknown';
+type MicPermission = 'granted' | 'prompt' | 'denied' | 'unknown';
 export type MicPrefs = { inputId: string; outputId: string; setupDone: boolean };
 export const micPrefsDefault: MicPrefs = { inputId: '', outputId: '', setupDone: false };
 const KEY = 'nacall-mic';

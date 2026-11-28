@@ -1,7 +1,7 @@
 import {createClient} from '@supabase/supabase-js';
 import {z} from 'zod';
-import {adminClient,allow,emailPending,hasVerifiedFactor,jwtClaims,serverEnv} from '@/lib/auth-server';
-import {roomSnapshots} from '@/lib/livekit-rooms';
+import {adminClient,allow,emailPending,hasVerifiedFactor,jwtClaims,serverEnv} from '@/lib/server/auth-server';
+import {roomSnapshots} from '@/lib/server/livekit-rooms';
 export const runtime='nodejs';
 export async function POST(request:Request){
  const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});

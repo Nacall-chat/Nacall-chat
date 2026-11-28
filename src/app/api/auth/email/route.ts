@@ -1,5 +1,5 @@
 import { emailChangeSchema } from '@/lib/auth-schema';
-import { adminClient, allow, anonClient, classifyMailError, emailPending, isPlaceholderEmail, logAuthFailure, needsSecondFactor, reply, serverEnv, sessionUser } from '@/lib/auth-server';
+import { adminClient, allow, anonClient, classifyMailError, emailPending, isPlaceholderEmail, logAuthFailure, needsSecondFactor, reply, serverEnv, sessionUser } from '@/lib/server/auth-server';
 export const runtime = 'nodejs';
 const mailDown = 'Não conseguimos enviar o email agora. Tente de novo em alguns minutos; se continuar, avise a equipe.';
 // Contas do modelo antigo (marcadas com email_pending) só liberam o app depois de confirmar um email que a pessoa realmente recebe.

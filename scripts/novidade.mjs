@@ -17,7 +17,7 @@ const url = process.env.SUPABASE_URL?.replace(/\/+$/, '');
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 if (!prs.length) { console.error('Informe o PR: --pr <número>'); process.exit(2); }
-if (!dryRun && (!url || !key)) { console.log('::warning::SUPABASE_URL ou SUPABASE_SERVICE_ROLE_KEY não cadastrados: nada foi publicado (veja docs/NOVIDADES.md).'); process.exit(0); }
+if (!dryRun && (!url || !key)) { console.log('::warning::SUPABASE_URL ou SUPABASE_SERVICE_ROLE_KEY não cadastrados: nada foi publicado (veja docs/funcionalidades/NOVIDADES.md).'); process.exit(0); }
 
 let failed = false;
 for (const pr of prs) {

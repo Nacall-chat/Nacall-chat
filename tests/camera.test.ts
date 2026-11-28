@@ -22,6 +22,6 @@ test('sem publicação não há câmera para mostrar',()=>{
 });
 
 test('o card da call usa liveCamera para escolher entre vídeo e foto',async()=>{
- const voice=await readFile(new URL('../src/components/voice.tsx',import.meta.url),'utf8');
+ const voice=await readFile(new URL('../src/components/call/voice.tsx',import.meta.url),'utf8');
  assert.match(voice,/const camera=liveCamera\(cameras,p\.identity\)/);
 });

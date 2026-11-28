@@ -29,7 +29,7 @@ test('a produção só roda pelo botão e só na main; nunca sozinha nem em outr
 });
 
 test('a documentação diz como subir o HML à mão',async()=>{
- const doc=await read('docs/DEPLOY.md');
+ const doc=await read('docs/operacao/DEPLOY.md');
  assert.match(doc,/Como subir o HML à mão/);
  assert.match(doc,/escolha \*\*`release`\*\*/);
 });

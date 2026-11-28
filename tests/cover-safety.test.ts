@@ -33,7 +33,7 @@ test('remove EXIF, XMP e ICCP do WebP animado e mantém a animação',()=>{
 });
 
 test('a capa limpa o WebP animado e recusa imagem animada acima de 2000 px',async()=>{
- const editor=await readFile(new URL('../src/components/profile-cover-editor.tsx',import.meta.url),'utf8');
+ const editor=await readFile(new URL('../src/components/social/profile-cover-editor.tsx',import.meta.url),'utf8');
  assert.match(editor,/stripWebpMetadata\(/);
  assert.match(editor,/imageSize\(head\)/);
  assert.match(editor,/2000/);

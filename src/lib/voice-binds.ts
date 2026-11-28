@@ -2,12 +2,12 @@ import { pttKeyLabel, pttShouldOpen, validatePttKey, type KeyInput, type PttKey,
 
 /** Atalhos de teclado da call. O apertar para falar já existia; ligar/desligar o microfone e o fone são opcionais (sem tecla = sem atalho). */
 export type BindName = 'pushToTalkKey' | 'muteKey' | 'deafenKey';
-export const BIND_LABEL: Record<BindName, string> = {
+const BIND_LABEL: Record<BindName, string> = {
   pushToTalkKey: 'apertar para falar',
   muteKey: 'ligar/desligar o microfone',
   deafenKey: 'ligar/desligar o fone',
 };
-export type Binds = Partial<Record<BindName, PttKey | null>>;
+type Binds = Partial<Record<BindName, PttKey | null>>;
 
 /** Lê um atalho opcional salvo no navegador. Qualquer coisa inválida vira "sem atalho" (nunca um atalho que a pessoa não escolheu). */
 export function parseOptionalKey(raw: unknown): PttKey | null {

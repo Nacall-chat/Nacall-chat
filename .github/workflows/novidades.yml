@@ -1,5 +1,5 @@
 name: Novidades do sino (product_updates)
-# Publica no sino do site e do app a novidade escrita no PR (seção "Novidade para quem usa"; ver docs/NOVIDADES.md).
+# Publica no sino do site e do app a novidade escrita no PR (seção "Novidade para quem usa"; ver docs/funcionalidades/NOVIDADES.md).
 # HML: sozinho, a cada PR mesclado na release. PRD: manual (Run workflow na branch main, informando o número do PR),
 # depois que a produção já estiver no ar; usa o ambiente "production", com os mesmos cuidados da Esteira.
 on:

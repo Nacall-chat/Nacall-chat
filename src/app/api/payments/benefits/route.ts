@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {adminClient,reply,serverEnv,sessionUser,needsSecondFactor,emailPending} from '@/lib/auth-server';
+import {adminClient,reply,serverEnv,sessionUser,needsSecondFactor,emailPending} from '@/lib/server/auth-server';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 export async function GET(request:Request){

@@ -1,5 +1,5 @@
 import {NextResponse} from 'next/server';
-import {adminClient,allow,clientIp,serverEnv} from '@/lib/auth-server';
+import {adminClient,allow,clientIp,serverEnv} from '@/lib/server/auth-server';
 // Só o título e o autor de um vídeo do YouTube para o player da sala. Limite por IP: antes qualquer um usava o servidor
 // como proxy do oEmbed do YouTube, sem login e sem limite (achado do teste de segurança no HML).
 export async function GET(request:Request){

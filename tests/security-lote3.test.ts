@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {z} from 'zod';
 import config,{CSP_REPORT_ONLY} from '../next.config';
-import {summarizeCspReport} from '../src/lib/csp-report';
+import {summarizeCspReport} from '../src/lib/server/csp-report';
 import {POST as cspReport} from '../src/app/api/csp-report/route';
 import {POST as auth} from '../src/app/api/auth/route';
 import '../src/lib/validation';

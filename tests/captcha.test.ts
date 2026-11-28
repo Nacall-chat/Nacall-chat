@@ -77,7 +77,7 @@ test('os schemas aceitam o token (opcional e com tamanho limitado) em todas as a
 });
 
 test('as telas mandam o token nas 7 ações e as rotas de senha/2FA/email repassam ao Supabase',async()=>{
- const auth=await read('src/components/auth.tsx'),mfa=await read('src/components/mfa.tsx'),mail=await read('src/components/email-update.tsx');
+ const auth=await read('src/components/auth/auth.tsx'),mfa=await read('src/components/auth/mfa.tsx'),mail=await read('src/components/auth/email-update.tsx');
  for(const action of ['login','signup','recover','resend'])assert.match(auth,new RegExp(`action:'${action}'[^)]*captchaToken:await captcha\\.token\\(\\)`),action);
  assert.match(mfa,/'\/api\/auth\/password',\{[^}]*captchaToken:await captcha\.token\(\)/);
  assert.match(mfa,/action:'disable',[^}]*captchaToken:await captcha\.token\(\)/);

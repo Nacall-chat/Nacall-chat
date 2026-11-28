@@ -23,7 +23,7 @@ test('usar o código de recuperação ou desativar o 2FA derruba as OUTRAS sess�
  const src=await read('src/app/api/auth/mfa/route.ts');
  const remove=src.slice(src.indexOf('const removeFactors'),src.indexOf('try {'));
  assert.match(remove,/admin\.auth\.admin\.signOut\(session\.token, 'others'\)/,'sessões aal1 abertas em outro aparelho caem');
- assert.doesNotMatch(remove,/'global'/,'não derruba a própria sessão: o app renova logo depois do código (src/components/mfa.tsx)');
+ assert.doesNotMatch(remove,/'global'/,'não derruba a própria sessão: o app renova logo depois do código (src/components/auth/mfa.tsx)');
  assert.equal((src.match(/await removeFactors\(\)/g)??[]).length,2,'vale para use-code e para disable');
 });
 

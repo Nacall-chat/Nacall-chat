@@ -21,7 +21,7 @@ test('WebP parado, outros formatos e arquivos curtos não contam como animados',
 });
 
 test('a capa decide o formato pelos bytes e envia GIF e WebP animado sem passar pelo canvas',async()=>{
- const editor=await readFile(new URL('../src/components/profile-cover-editor.tsx',import.meta.url),'utf8');
+ const editor=await readFile(new URL('../src/components/social/profile-cover-editor.tsx',import.meta.url),'utf8');
  assert.match(editor,/sniffImage\(/,'formato vem dos bytes, não do nome do arquivo');
  assert.match(editor,/isAnimatedWebp\(/,'WebP animado é detectado');
  assert.ok(!/file\.type===?'image\/gif'/.test(editor),'não confia no tipo informado pelo navegador');
