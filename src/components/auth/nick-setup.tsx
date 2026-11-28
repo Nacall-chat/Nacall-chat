@@ -6,10 +6,10 @@ import {Brand} from '@/components/shell/brand';
 import {needsNick,provisionalUsername} from '@/lib/oauth';
 import {errorText,nameSchema,usernameHint,usernamePattern,usernameSchema} from '@/lib/validation';
 
-// Primeiro acesso de quem entrou pelo Google ou Facebook: o email já veio confirmado pelo provedor,
+// Primeiro acesso de quem entrou pelo Google: o email já veio confirmado pelo provedor,
 // mas o NACALL precisa de um nick (o perfil nasce com um provisório "u_..."). Depois de salvar, marca
 // user_metadata.nick_chosen e o app segue. Quem cria conta com email/senha nunca passa por aqui.
-const PROVIDER_NAME:Record<string,string>={google:'Google',facebook:'Facebook'};
+const PROVIDER_NAME:Record<string,string>={google:'Google'};
 
 export function NickSetup({db,user,signOut}:{db:SupabaseClient;user:User;signOut:()=>void}){
  const meta=user.user_metadata??{};

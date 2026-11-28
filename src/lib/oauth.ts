@@ -1,8 +1,8 @@
-// Regras do login com Google/Facebook que não dependem de React (testadas em tests/login-social.test.ts).
-export type SocialProvider = 'google' | 'facebook';
-const KNOWN: SocialProvider[] = ['google', 'facebook'];
+// Regras do login com Google que não dependem de React (testadas em tests/login-social.test.ts).
+export type SocialProvider = 'google';
+const KNOWN: SocialProvider[] = ['google'];
 
-// Só mostra o botão dos provedores listados em NEXT_PUBLIC_OAUTH_PROVIDERS (ex.: "google,facebook"),
+// Só mostra o botão dos provedores listados em NEXT_PUBLIC_OAUTH_PROVIDERS (ex.: "google"),
 // para nunca oferecer um provedor que ainda não foi ligado no Supabase daquele ambiente.
 export function enabledProviders(raw: string | undefined): SocialProvider[] {
   const wanted = (raw ?? '').split(',').map(p => p.trim().toLowerCase());
@@ -26,7 +26,7 @@ export function oauthError(loc: { search: string; hash: string }): string | null
   return 'Não deu para entrar com essa conta agora. Tente de novo ou use usuário e senha.';
 }
 
-// Primeiro acesso pelo Google/Facebook: precisa escolher o nick (o perfil nasce com um provisório "u_...").
+// Primeiro acesso pelo Google: precisa escolher o nick (o perfil nasce com um provisório "u_...").
 // Quem cria conta com email/senha nunca cai aqui.
 type NickUser = { app_metadata?: Record<string, unknown> | null; user_metadata?: Record<string, unknown> | null };
 export function needsNick(user: NickUser): boolean {

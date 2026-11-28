@@ -85,7 +85,7 @@ export function App({initialScreen='landing'}:{initialScreen?:'landing'|'login'}
   if (mfaGate === 'challenge') return <MfaChallenge db={db} signOut={() => void db.auth.signOut()} />;
   // Conta do modelo antigo: não usa o app até confirmar um email válido. Contas novas nunca passam por aqui.
   if (needsEmailUpdate(session.user)) return <EmailUpdate db={db} user={session.user} signOut={() => void db.auth.signOut()} />;
-  // Entrou pelo Google/Facebook pela primeira vez: escolhe o nick antes de usar o app.
+  // Entrou pelo Google pela primeira vez: escolhe o nick antes de usar o app.
   if (needsNick(session.user)) return <NickSetup db={db} user={session.user} signOut={() => void db.auth.signOut()} />;
   return <Workspace key={session.user.id} db={db} session={session} recovery={recovery} recovered={() => setRecovery(false)} />;
 }
