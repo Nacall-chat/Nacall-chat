@@ -48,7 +48,7 @@ jobs:
     name: Publicar instalador no repositório de downloads
     # Só da main: o app abre o site de produção. Publica no repositório PÚBLICO Nacall-chat/nacall-downloads (o do código é
     # privado), de onde sai o botão "Download Windows" do site. Precisa do secret DOWNLOADS_TOKEN: um token com permissão de
-    # escrita só naquele repositório (docs/DEPLOY.md). Sem ele, só avisa e não falha.
+    # escrita só naquele repositório (docs/operacao/DEPLOY.md). Sem ele, só avisa e não falha.
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: windows-exe
     runs-on: ubuntu-latest
@@ -66,7 +66,7 @@ jobs:
           GH_TOKEN: ${{ secrets.DOWNLOADS_TOKEN }}
           DOWNLOADS_REPO: Nacall-chat/nacall-downloads
         run: |
-          if [ -z "$GH_TOKEN" ]; then echo "::warning::Secret DOWNLOADS_TOKEN não cadastrado: o instalador NÃO foi publicado (ver docs/DEPLOY.md)."; exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::Secret DOWNLOADS_TOKEN não cadastrado: o instalador NÃO foi publicado (ver docs/operacao/DEPLOY.md)."; exit 0; fi
           SETUP=$(ls dist/NACALL-Setup-*.exe | head -1)
           if [ -z "$SETUP" ]; then echo "::error::Instalador não encontrado no artefato."; exit 1; fi
           # Nome fixo: o link .../releases/latest/download/NACALL-Setup-x64.exe do site sempre pega a versão mais nova.

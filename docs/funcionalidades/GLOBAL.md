@@ -12,6 +12,6 @@ A marca usa o JACALL em public/brand/symbol.svg e public/brand/jacall-avatar.web
 
 ## Publicação
 
-Migration nova: `202611050001_global_identity.sql`. Aplicar primeiro no Supabase HML confirmado, antes do merge em release. Testar cadastro, identificador, GLOBAL, amizade e troca de DMs em duas sessões. Depois aplicar no Supabase PRD NACALL e publicar pelo fluxo de docs/DEPLOY.md. Não aplicar no banco pessoal ON3VER.
+Migration nova: `202611050001_global_identity.sql`. Aplicar primeiro no Supabase HML confirmado, antes do merge em release. Testar cadastro, identificador, GLOBAL, amizade e troca de DMs em duas sessões. Depois aplicar no Supabase PRD NACALL e publicar pelo fluxo de docs/operacao/DEPLOY.md. Não aplicar no banco pessoal ON3VER.
 
 A conexão Supabase disponível nesta execução só listou o projeto Nacall (vpqutlhziliiilrrkqll); não foi possível identificar com segurança um projeto HML acessível. Nenhuma migration remota foi aplicada. Vercel NACALL possui nacall-hml e nacall-prd no time team_0m3biijv5SSsYVljvDPNFAfM.

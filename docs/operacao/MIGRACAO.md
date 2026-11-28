@@ -69,7 +69,7 @@ Supabase, projeto atual:
 ## Fase 6 — Encerramento
 
 - [ ] PR `release` → `main`.
-- [ ] Atualizar `docs/CONFIGURATION-STATUS.md` com o novo estado (sem segredos).
+- [ ] Atualizar `docs/operacao/CONFIGURATION-STATUS.md` com o novo estado (sem segredos).
 - [ ] Projetos antigos mantidos por pelo menos duas semanas antes de qualquer remoção.
 
 ## Rollback

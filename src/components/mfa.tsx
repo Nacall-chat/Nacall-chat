@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState,type FormEvent} from 'react';
-import {useCaptcha} from './use-captcha';
+import {useCaptcha} from '@/hooks/use-captcha';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {Copy,Download,KeyRound,LogOut,ShieldCheck,Smartphone} from 'lucide-react';
 import {PasswordField,postJson} from './auth-fields';
@@ -8,7 +8,7 @@ import {passwordIssue} from '@/lib/auth-schema';
 import {errorText} from '@/lib/validation';
 import {brandTotpUri,TOTP_ISSUER} from '@/lib/totp';
 import qrcode from 'qrcode-generator';
-import {useMediaQuery} from './use-media-query';
+import {useMediaQuery} from '@/hooks/use-media-query';
 /** QR do autenticador desenhado aqui (e não o do Supabase) para o nome sair como NACALL + nick, sem o endereço do site. */
 function qrImage(text:string){const qr=qrcode(0,'M');qr.addData(text);qr.make();return qr.createDataURL(8,16);}
 async function accessToken(db:SupabaseClient){const{data:{session}}=await db.auth.getSession();if(!session)throw new Error('Sua sessão expirou. Entre de novo.');return session.access_token;}

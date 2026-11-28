@@ -3,7 +3,7 @@ import {useState,type FormEvent} from 'react';
 import type {SupabaseClient,User} from '@supabase/supabase-js';
 import {LogOut,Mail} from 'lucide-react';
 import {postJson} from './auth-fields';
-import {useCaptcha} from './use-captcha';
+import {useCaptcha} from '@/hooks/use-captcha';
 import {errorText} from '@/lib/validation';
 const PLACEHOLDER='@accounts.nacall.invalid';
 /** Conta do modelo antigo: marcada pelo servidor em app_metadata (a pessoa não consegue editar). Contas novas nunca têm a marca. */

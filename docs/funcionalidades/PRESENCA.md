@@ -15,7 +15,7 @@ Bolinha no avatar (verde online, amarela ausente, cinza offline) na lista de ami
 
 ## Como funciona
 - **Banco** (`supabase/migrations/202611190003_presenca.sql`, aditiva): tabela fechada `presence` (sem política e sem acesso direto) e funções `touch_presence(idle)`, `set_presence(status)`, `leave_presence()`, `my_presence()` e `friends_presence()`. O estado dos amigos é calculado no servidor, com a hora do servidor, e o status "invisível" nunca chega aos amigos.
-- **App** (`src/components/use-presence.ts`): sinal de vida a cada 45 s (vale 100 s), aviso imediato ao fechar a aba (`leave_presence` com `keepalive`), consulta dos amigos a cada 30 s e ao voltar o foco da aba. "Há 30 min" usa a hora do servidor.
+- **App** (`src/hooks/use-presence.ts`): sinal de vida a cada 45 s (vale 100 s), aviso imediato ao fechar a aba (`leave_presence` com `keepalive`), consulta dos amigos a cada 30 s e ao voltar o foco da aba. "Há 30 min" usa a hora do servidor.
 
 ## Limites conhecidos
 - O estado dos amigos atualiza em até ~30 s (não é instantâneo como no Discord).

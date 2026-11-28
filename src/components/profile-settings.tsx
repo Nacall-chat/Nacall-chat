@@ -8,7 +8,7 @@ import {nameSchema,usernameSchema,usernamePattern,usernameHint,errorText} from '
 import {ThemeSelector,usePreferences} from './preferences';
 import {PttKeyField} from './ptt-key-field';
 import {VoiceShortcuts} from './keybind-field';
-import {useNoKeyboard} from './use-media-query';
+import {useNoKeyboard} from '@/hooks/use-media-query';
 import {ProfileCoverEditor} from './profile-cover-editor';
 import {Avatar} from './avatar';
 import {SecuritySettings} from './mfa';

@@ -36,7 +36,7 @@ describe('tema do app', () => {
 
   // Guarda de divergência: as cores do app vêm das variáveis CSS do site.
   test('as cores do app são as mesmas do site (jacall.css)', () => {
-    const css = readFileSync(join(__dirname, '../../../src/app/jacall.css'), 'utf8').split(/\r?\n/);
+    const css = readFileSync(join(__dirname, '../../../src/styles/jacall.css'), 'utf8').split(/\r?\n/);
     const vars = (line: string) => Object.fromEntries([...line.matchAll(/--([a-z-]+):(#[0-9a-fA-F]{3,6})\b/g)].map((m) => [m[1], expand(m[2]).toLowerCase()]));
     const site = { dark: vars(css.find((l) => l.startsWith(':root{'))!), light: vars(css.find((l) => l.startsWith(':root[data-theme=light]'))!) };
     for (const [name, tokens] of [['dark', dark], ['light', light]] as const) {

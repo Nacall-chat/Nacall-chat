@@ -9,15 +9,15 @@ const read=(path:string)=>readFile(new URL(`../${path}`,import.meta.url),'utf8')
 test('UXA-001: o aviso também aparece por cima da call no celular (o <main> fica escondido ali)',async()=>{
  const app=await read('src/components/app.tsx');
  assert.match(app,/<\/main>\{notice&&inCallView&&<div className="notice notice-call" role="status">/,'cópia do aviso fora do <main>, só com a call em foco');
- const css=await read('src/app/theme-fixes.css');
+ const css=await read('src/styles/theme-fixes.css');
  assert.match(css,/\.shell>\.notice-call\{display:none\}/,'escondida por padrão (no computador o aviso normal já aparece)');
  assert.match(css,/@media\(max-width:720px\)\{\s*\.shell\.call-focus>\.notice-call\{display:flex;position:fixed/,'visível só no celular com a call em foco');
- const jacall=await read('src/app/jacall.css');
+ const jacall=await read('src/styles/jacall.css');
  assert.match(jacall,/\.shell\.call-focus>\.main\{display:none!important\}/,'o motivo: o <main> some na call do celular');
 });
 
 test('UXA-002: sem teclado, "apertar para falar" não vale e não trava o microfone',async()=>{
- const hook=await read('src/components/use-media-query.ts');
+ const hook=await read('src/hooks/use-media-query.ts');
  assert.match(hook,/export function useNoKeyboard\(\)/);
  assert.match(hook,/\(hover: none\) and \(pointer: coarse\)/);
  const voice=await read('src/components/voice.tsx');

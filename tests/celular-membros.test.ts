@@ -17,9 +17,9 @@ test('UXA-007: a lista de membros também aparece na gaveta, com a mesma linha d
 });
 
 test('UXA-007: a seção da gaveta só aparece onde a coluna da direita some (até 1300px)',async()=>{
- const css=await read('src/app/theme-fixes.css');
+ const css=await read('src/styles/theme-fixes.css');
  assert.match(css,/@media\(min-width:1301px\)\{\.side-members\{display:none\}\}/);
- const globals=await read('src/app/globals.css');
+ const globals=await read('src/styles/globals.css');
  assert.match(globals,/@media\(max-width:1300px\)\{[^@]*\.members\{display:none\}/,'o motivo: a coluna some até 1300px');
  assert.match(css,/\.side-members \.member\{min-height:48px/,'linha com altura de dedo');
 });

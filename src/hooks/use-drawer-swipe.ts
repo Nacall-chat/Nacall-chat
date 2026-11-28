@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef} from 'react';
-import {ownsHorizontalGesture,swipeIntent} from './swipe';
+import {ownsHorizontalGesture,swipeIntent} from '@/lib/swipe';
 
 /** No celular, arrastar para a direita abre a gaveta de servidores e para a esquerda fecha. */
 export function useDrawerSwipe({open,setOpen}:{open:boolean;setOpen:(v:boolean)=>void}){

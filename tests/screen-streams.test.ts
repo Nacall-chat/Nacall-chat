@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 
 // A área da call centralizava as transmissões com justify-content:center e rolagem. Quando duas telas não cabiam,
 // esse layout cortava o topo da primeira e não deixava rolar até ele. Margens automáticas centralizam só quando cabe.
-const css=()=>readFile(new URL('../src/app/call-stage.css',import.meta.url),'utf8');
+const css=()=>readFile(new URL('../src/styles/call-stage.css',import.meta.url),'utf8');
 
 test('transmissões centralizam sem cortar o topo quando não cabem',async()=>{
  const c=await css();

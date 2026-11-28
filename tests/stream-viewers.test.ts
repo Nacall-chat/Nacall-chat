@@ -105,7 +105,7 @@ test('o cartão da transmissão entra na grade dos participantes, logo depois de
  assert.match(tile,/<LiveBadge\/>/);
  assert.match(tile,/Carregando prévia…/,'estado de carregando');
  assert.match(tile,/viewersLabel\(viewers\)/);
- const css=await read('src/app/call-stage.css');
+ const css=await read('src/styles/call-stage.css');
  assert.match(css,/\.participant>\.stream-tile-view\{[^}]*aspect-ratio:16\/9/,'mesma proporção da foto dos participantes');
  assert.match(css,/\.stream-tile-wait\{position:absolute;inset:0/,'o carregando ocupa o quadro e mantém a proporção');
 });
@@ -116,7 +116,7 @@ test('cada participante publica o que assiste e quem transmite publica a prévia
  assert.match(voice,/r\.publication\.isSubscribed&&isWatching\(/,'só conta quem está de fato inscrito na faixa');
  assert.match(voice,/useStreamThumbPublisher\(/);
  assert.match(voice,/viewersLabel\(viewersOf\(sid,ref\.participant\.identity\)\)/,'o número aparece na tela de assistir, para quem assiste e para quem transmite');
- const hook=await read('src/components/use-stream-thumb.ts');
+ const hook=await read('src/hooks/use-stream-thumb.ts');
  assert.match(hook,/setAttributes\(\{\[THUMB_ATTRIBUTE\]:value\}\)/);
  assert.match(hook,/setAttributes\(\{\[THUMB_ATTRIBUTE\]:''\}\)/,'a prévia some quando a transmissão acaba');
  assert.doesNotMatch(hook,/publishData|localStorage|sessionStorage|indexedDB|fetch\(|supabase/i,'nada em disco, banco ou canal de dados');

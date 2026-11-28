@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 const read=(p:string)=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 
 test('cartão da transmissão: a pílula sobre a imagem não vale para ele (o rodapé fica embaixo do botão)',async()=>{
- const css=await read('src/app/theme-fixes.css');
+ const css=await read('src/styles/theme-fixes.css');
  assert.ok(css.includes('.call-dock .participant:not(.stream-tile)>.participant-label{position:relative'),'a pílula vale só para os cartões de pessoas');
  assert.ok(!css.includes('.call-dock .participant-label{position:relative'),'nenhuma regra de pílula sem exceção para a transmissão');
 });

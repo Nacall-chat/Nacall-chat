@@ -5,7 +5,7 @@ import {X,UserPlus,MessageCircle,Headphones,CalendarDays,Pencil} from 'lucide-re
 import type {Profile,Friendship} from '@/lib/types';
 import {profileTag} from '@/lib/identity';
 import {Avatar} from './avatar';
-import {useStoreBenefits} from './use-store-benefits';
+import {useStoreBenefits} from '@/hooks/use-store-benefits';
 import {presenceLine,type PresenceInfo} from '@/lib/presence';
 import {StatusDot} from './presence-ui';
 import {memberSinceLabel,type ProfileCall} from '@/lib/profile-info';

@@ -23,7 +23,7 @@ test('celular: a gaveta mostra a coluna de servidores e não há mais menu fixo 
  assert.doesNotMatch(app,/mobile-bottom-nav/,'menu de baixo removido');
  assert.match(app,/servers\.map\(s=>|servers\.map\(s =>/,'todos os servidores da pessoa entram na coluna');
  assert.match(app,/useDrawerSwipe\(/,'arrastar abre e fecha');
- const css=await read('src/app/mobile-drawer.css');
+ const css=await read('src/styles/mobile-drawer.css');
  assert.match(css,/\.shell\.nav-open>\.rail\{display:flex!important/,'a coluna aparece com a gaveta aberta');
  assert.match(css,/\.mobile-bottom-nav\{display:none!important\}/);
 });
@@ -32,7 +32,7 @@ test('amigos: as abas não rolam para o lado e "Adicionar amigo" é um botão à
  const panel=await read('src/components/friends-panel.tsx');
  assert.match(panel,/tabs: \[FriendTab,string\]\[\]=\[\['online','Online'\],\['available','Em call'\],\['all','Todos'\],\['pending','Pendente'\]\]/,'quatro abas');
  assert.match(panel,/className=\{`social-add/);
- const css=await read('src/app/social.css');
+ const css=await read('src/styles/social.css');
  const mobile=css.slice(css.lastIndexOf('@media(max-width:720px)'));
  assert.match(mobile,/\.social-tabs\{[^}]*flex-wrap:nowrap;overflow:visible/,'sem rolagem lateral');
  assert.doesNotMatch(mobile,/overflow-x:\s*(auto|scroll)/);

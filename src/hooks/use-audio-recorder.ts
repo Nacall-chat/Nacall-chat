@@ -2,7 +2,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {AUDIO_BITRATE,AUDIO_MAX_MS,pickAudioMime} from '@/lib/chat-media';
 import {micConstraint,microphoneError} from '@/lib/mic';
-import {useMicGate} from './mic-gate';
+import {useMicGate} from '@/components/mic-gate';
 
 export type Recording={blob:Blob;ms:number};
 export type RecorderPhase='idle'|'requesting'|'recording';

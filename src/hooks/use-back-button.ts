@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef} from 'react';
-import {createBackSentinel} from './back-sentinel';
+import {createBackSentinel} from '@/lib/back-sentinel';
 
 /** No celular, Voltar fecha a tela de cima (gaveta, conversa, painel da call) em vez de sair do site. `active` = há alguma aberta; `onBack` fecha a de cima. */
 export function useBackButton(active:boolean,onBack:()=>void){

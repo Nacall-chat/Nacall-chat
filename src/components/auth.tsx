@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
-import {useCaptcha} from './use-captcha';
+import {useCaptcha} from '@/hooks/use-captcha';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import type {SupabaseClient} from '@supabase/supabase-js';

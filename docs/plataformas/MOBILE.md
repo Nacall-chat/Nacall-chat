@@ -35,7 +35,7 @@ Código: ~3,7 mil linhas de TS/TSX em `src/` (linhas muito densas), 16 migration
 
 ### 1.2 Backend, banco, autenticação e APIs
 
-- **Autenticação:** Supabase Auth (email com código de 6 dígitos, senha mínima de 12, MFA TOTP). Login também por **username**, resolvido no servidor (`/api/auth`) com a chave de serviço. Detalhes em `docs/AUTH.md`.
+- **Autenticação:** Supabase Auth (email com código de 6 dígitos, senha mínima de 12, MFA TOTP). Login também por **username**, resolvido no servidor (`/api/auth`) com a chave de serviço. Detalhes em `docs/funcionalidades/AUTH.md`.
 - **Acesso a dados:** o navegador fala **direto com o Supabase** (`supabase-js` com a chave anônima) e a segurança fica no **RLS**. Isso é uma vantagem para o app: o mesmo cliente e as mesmas regras servem ao celular.
 - **Rotas do servidor (Next, Vercel)** — todas por HTTPS e com `Authorization: Bearer <token do Supabase>`:
 
@@ -194,7 +194,7 @@ Nacall-chat/
 ├─ src/ …                    site atual (NÃO muda)
 ├─ desktop/ …                app Windows (NÃO muda)
 ├─ supabase/ …               migrations (só mudam com aprovação, aditivas)
-├─ MOBILE_MIGRATION_PLAN.md  este documento
+├─ docs/plataformas/MOBILE.md  este documento
 └─ apps/mobile/              NOVO — independente da raiz
    ├─ package.json, package-lock.json (npm, próprios), app.json, metro.config.js, eas.json (Fase 5), tsconfig.json
    ├─ src/app/                     Expo Router (pasta `src/app`, padrão do SDK 58)

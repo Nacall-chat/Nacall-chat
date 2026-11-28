@@ -10,7 +10,7 @@ const vars=(line:string)=>Object.fromEntries([...line.matchAll(/--([a-z-]+):(#[0
 
 // As variáveis de cada tema são a base de tudo: texto, texto secundário, destaque e erro precisam ser legíveis em todos os fundos.
 test('temas: texto, secundário, destaque e erro passam de 4,5:1 sobre todos os fundos, no claro e no escuro',async()=>{
- const lines=(await read('src/app/jacall.css')).split(/\r?\n/);
+ const lines=(await read('src/styles/jacall.css')).split(/\r?\n/);
  const themes={escuro:vars(lines.find(l=>l.startsWith(':root{'))!),claro:vars(lines.find(l=>l.startsWith(':root[data-theme=light]'))!)};
  for(const [name,v] of Object.entries(themes))for(const fg of ['text','muted','accent','error','success'])for(const bg of ['bg','surface','panel','raised','soft']){
   const ratio=contrast(v[fg],v[bg]);
@@ -19,7 +19,7 @@ test('temas: texto, secundário, destaque e erro passam de 4,5:1 sobre todos os 
 });
 
 test('temas: a barra lateral do celular, o selo vermelho e os botões cheios seguem as variáveis do tema',async()=>{
- const css=await read('src/app/theme-fixes.css');
+ const css=await read('src/styles/theme-fixes.css');
  assert.match(css,/\.shell\.nav-open>\.sidebar\{background:var\(--surface\)/,'a gaveta não usa mais azul-escuro fixo');
  assert.match(css,/\.social-add,\.avatar-edit-btn\{background:var\(--primary\);color:var\(--on-primary\)\}/);
  assert.match(css,/\.unread-badge,[^{]*\.bell-badge[^{]*\{background:var\(--badge\)\}/,'selo vermelho único');

@@ -28,7 +28,7 @@ test('perfil: seções Em voz, Sobre mim e Membro desde, com entrar na chamada e
 });
 
 test('perfil no celular: folha que sobe de baixo, sem cobrir a tela toda, fecha arrastando ou tocando fora',async()=>{
- const css=await read('src/app/profile-sheet.css');
+ const css=await read('src/styles/profile-sheet.css');
  const mobile=css.slice(css.indexOf('@media(max-width:720px)'));
  assert.match(mobile,/dialog\.profile-card-dialog\{[^}]*max-height:88dvh;margin:auto 0 0[^}]*animation:sheet-up/);
  assert.match(css,/@keyframes sheet-up\{from\{transform:translateY\(100%\)\}\}/);

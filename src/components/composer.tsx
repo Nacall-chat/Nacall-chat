@@ -6,7 +6,7 @@ import {ArrowRight,Loader2,Mic,RotateCw,Smile,Trash2} from 'lucide-react';
 import {AUDIO_MIN_MS,addSticker,formatClock,insertAtCursor,prepareSticker} from '@/lib/chat-media';
 import type {Sticker} from '@/lib/types';
 import {errorText} from '@/lib/validation';
-import {recorderSupported,useAudioRecorder,type Recording} from './use-audio-recorder';
+import {recorderSupported,useAudioRecorder,type Recording} from '@/hooks/use-audio-recorder';
 const ChatPicker=dynamic(()=>import('./chat-picker').then(m=>m.ChatPicker),{ssr:false});
 const StickerEditor=dynamic(()=>import('./sticker-editor').then(m=>m.StickerEditor),{ssr:false});
 

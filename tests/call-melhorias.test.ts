@@ -94,7 +94,7 @@ test('compartilhar tela abre a janela do NACALL antes do seletor do navegador; p
 
 // ---- cartão no meio ----
 test('os cartões dos participantes (e os das transmissões, que são da mesma grade) ficam centralizados na área da call',async()=>{
- const css=await read('src/app/call-stage.css');
+ const css=await read('src/styles/call-stage.css');
  assert.match(css,/\.call-stage>\.participants:first-child\{margin-top:auto\}/);
  assert.match(css,/\.call-stage>\.participants:last-child\{margin-bottom:auto\}/);
  assert.doesNotMatch(css,/\.stream-card\b/,'a faixa larga "está transmitindo" saiu: o cartão agora é da grade');

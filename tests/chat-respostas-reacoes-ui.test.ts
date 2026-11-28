@@ -31,6 +31,6 @@ test('site e app: responder envia reply_to, mostram citação, chips e ações',
  assert.match(mobile,/onLongPress=\{\(\) => setActionsFor\(item\)\}/,'toque longo abre as ações');
  assert.match(mobile,/@nacall\/core\/message-extras/,'mesma regra do site');
  assert.match(await read('apps/mobile/src/features/chat/use-messages.ts'),/reply_to: replyTo/);
- const css=await read('src/app/theme-fixes.css');
+ const css=await read('src/styles/theme-fixes.css');
  assert.match(css,/@media\(hover:none\)\{[\s\S]*\.msg-actions-more\{display:inline-flex/,'no toque, o botão "mais" abre as ações');
 });

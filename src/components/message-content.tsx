@@ -4,7 +4,7 @@ import type {SupabaseClient} from '@supabase/supabase-js';
 import {isEmojiOnly} from '@/lib/chat-media';
 import type {Message} from '@/lib/types';
 import {AudioPlayer} from './audio-player';
-import {useSignedUrl} from './use-signed-url';
+import {useSignedUrl} from '@/hooks/use-signed-url';
 
 /** Imagem de uma figurinha guardada no bucket privado. Se o link vencer, pede outro uma vez. */
 export function StickerImage({db,path,className='chat-sticker'}:{db:SupabaseClient;path:string;className?:string}){

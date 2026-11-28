@@ -83,7 +83,7 @@ export async function POST(request: Request) {
         return reply({ session: { access_token: data.session.access_token, refresh_token: data.session.refresh_token } });
       }
       case 'check': {
-        // Aviso ao vivo no cadastro: o usuário e o email já têm conta? (decisão de produto: revelar, ver docs/AUTH.md)
+        // Aviso ao vivo no cadastro: o usuário e o email já têm conta? (decisão de produto: revelar, ver docs/funcionalidades/AUTH.md)
         if (!(await allow(admin, env.secret, 'check', ip, 40, 300))) return reply({ error: tooMany }, 429);
         return reply({
           ...(input.username !== undefined ? { usernameTaken: await usernameTakenByOther(admin, input.username, input.email) } : {}),
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
       case 'recover': {
         if (!(await allow(admin, env.secret, 'recover-ip', `${ip}|${input.email}`, 3, 600))) return reply({ error: 'Muitos pedidos de recuperação. Aguarde alguns minutos.' }, 429);
         if (!(await allow(admin, env.secret, 'recover', input.email, 10, 600))) return reply({ error: 'Muitos pedidos de recuperação. Aguarde alguns minutos.' }, 429);
-        // Só envia o código se existe conta com o email; senão avisa (decisão de produto: revelar, ver docs/AUTH.md).
+        // Só envia o código se existe conta com o email; senão avisa (decisão de produto: revelar, ver docs/funcionalidades/AUTH.md).
         if ((await emailStatus(admin, input.email)) === 'none') return reply({ error: 'Não existe uma conta com esse email.', code: 'email_not_found' }, 404);
         // Uma falha de envio (SMTP recusado, limite) não pode virar "enviado".
         const { error } = await anonClient(env).auth.resetPasswordForEmail(input.email, { captchaToken: input.captchaToken });

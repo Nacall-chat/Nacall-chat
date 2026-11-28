@@ -4,7 +4,7 @@ import type {SupabaseClient} from '@supabase/supabase-js';
 import {Pause,Play,RotateCw} from 'lucide-react';
 import {formatClock} from '@/lib/chat-media';
 import {readMicPrefs} from '@/lib/mic';
-import {useSignedUrl} from './use-signed-url';
+import {useSignedUrl} from '@/hooks/use-signed-url';
 
 let current:HTMLAudioElement|null=null; // só um áudio toca por vez
 

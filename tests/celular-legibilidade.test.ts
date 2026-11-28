@@ -6,7 +6,7 @@ const read=(path:string)=>readFile(new URL(`../${path}`,import.meta.url),'utf8')
 
 // Auditoria de UX do site no celular, lote 5 (UXA-010, UXA-011, UXA-022).
 async function mobileBlock(){
- const css=await read('src/app/theme-fixes.css');
+ const css=await read('src/styles/theme-fixes.css');
  const start=css.indexOf('(lote 5): legibilidade, toque e login');
  assert.ok(start>0,'bloco do lote 5 presente');
  return css.slice(start);
@@ -16,7 +16,7 @@ test('UXA-011: no login do celular o mascote sai de cima do título e do texto',
  const css=await mobileBlock();
  assert.match(css,/@media\(max-width:720px\)\{/);
  assert.match(css,/\.auth-story \.mascot-hero\{position:relative;right:auto;bottom:auto;width:100%;height:auto/,'em fluxo normal, não mais absoluto sobre o texto');
- const globals=await read('src/app/globals.css');
+ const globals=await read('src/styles/globals.css');
  assert.match(globals,/\.mascot-hero\{position:absolute;right:-5px;bottom:65px/,'o motivo: ele era absoluto e cobria o título');
  const auth=await read('src/components/auth.tsx');
  assert.match(auth,/<div className="mascot-hero" aria-hidden="true">/,'o mascote segue decorativo');

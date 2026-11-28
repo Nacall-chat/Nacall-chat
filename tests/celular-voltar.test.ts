@@ -55,19 +55,19 @@ test('UXA-005: se o navegador não avisar a devolução, o contador zera e não 
 test('UXA-005: o app liga o Voltar só no celular, na ordem gaveta, conversa, call',async()=>{
  const app=await read('src/components/app.tsx');
  assert.match(app,/useBackButton\(compactBar && \(mobileNavOpen \|\| Boolean\(target\) \|\| inCallView\), \(\) => \{ if \(mobileNavOpen\) setMobileNavOpen\(false\); else if \(target\) setTarget\(null\); else setCallView\(false\); \}\);/);
- const hook=await read('src/lib/use-back-button.ts');
+ const hook=await read('src/hooks/use-back-button.ts');
  assert.match(hook,/addEventListener\('popstate'/);
  assert.match(hook,/useEffect\(\(\)=>\{sentinel\.current\?\.sync\(active\);\}\);/,'sem lista de dependências: recoloca a entrada depois de cada Voltar');
 });
 
 test('UXA-016: no celular, arrastar para baixo no topo ou no palco da call não recarrega a página',async()=>{
- const css=await read('src/app/theme-fixes.css');
+ const css=await read('src/styles/theme-fixes.css');
  assert.match(css,/@media\(max-width:720px\)\{html,body\{overscroll-behavior-y:none\}\}/);
 });
 
 test('UXA-023: o arrasto da gaveta não dispara por baixo de janelas nem em cima do canvas da figurinha',async()=>{
  const swipe=await read('src/lib/swipe.ts');
  assert.match(swipe,/input,textarea,select,video,audio,canvas,/);
- const hook=await read('src/lib/use-drawer-swipe.ts');
+ const hook=await read('src/hooks/use-drawer-swipe.ts');
  assert.match(hook,/document\.querySelector\('dialog\[open\]'\)/);
 });
