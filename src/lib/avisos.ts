@@ -2,9 +2,9 @@
  * Avisos do NACALL no sino: o que mudou em cada atualização. Vêm da tabela `product_updates` (migration 202611280002),
  * que só entrega o que já foi publicado e ainda não expirou (padrão: 3 dias). Para publicar uma novidade, escreva a seção
  * "Novidade" no PR (veja scripts/novidade.mjs) ou insira pelo painel do Supabase. Quem ainda não viu ganha a bolinha no sino.
- * `slides: true` mostra o botão que reabre o carrossel de novidades (src/lib/novidades.ts).
+ * Cada aviso também aparece na janela "Novidades" (src/components/shell/whats-new.tsx) para quem ainda não viu.
  */
-export type Aviso = { id: string; date: string; title: string; text: string; expiresAt?: string; slides?: boolean };
+export type Aviso = { id: string; date: string; title: string; text: string; expiresAt?: string };
 export type ProductUpdateRow = { slug: string; title: string; body: string; published_at: string; expires_at: string };
 
 /** Linhas da tabela viram avisos: os mais novos primeiro, e o que já expirou (com a aba aberta há dias) some na hora. */

@@ -1,20 +1,24 @@
-/** Conteúdo da janela "Novidades" mostrada uma vez por conta depois desta atualização. */
-export const UPDATE_ID = '2026-11-19-chat-midia';
-export const whatsNewKey = (userId: string) => `nacall:novidades:${UPDATE_ID}:${userId}`;
+/**
+ * Janela "Novidades": abre sozinha quando há novidade no ar que a pessoa ainda não viu. O conteúdo vem do banco
+ * (tabela product_updates, a mesma do sino; ver src/lib/avisos.ts e docs/funcionalidades/NOVIDADES.md), então
+ * cada feature nova aparece aqui sem mexer no código: basta publicar a novidade (seção "Novidade para quem usa" no PR).
+ * Vista = mesma lista de lidos do sino (avisosKey), para a janela e o sino nunca discordarem.
+ */
+import type { Aviso } from './avisos';
 
-export type WhatsNewSlide = { id: 'barra' | 'audio' | 'emojis' | 'figurinhas' | 'criar'; title: string; text: string; points: string[] };
-export const whatsNewSlides: WhatsNewSlide[] = [
-  { id: 'barra', title: 'Barra de mensagem renovada', text: 'O campo de texto ganhou o centro da barra e o botão de enviar ficou compacto, com a mesma seta e as mesmas cores.',
-    points: ['Emojis e figurinhas à esquerda', 'Campo de texto no meio', 'Microfone e enviar à direita'] },
-  { id: 'audio', title: 'Mensagens de áudio', text: 'Toque no microfone, fale e envie. Quem recebe ouve direto no chat, mesmo depois de atualizar a página.',
-    points: ['Cronômetro ao vivo e lixeira para cancelar', 'Só envia quando você toca na seta', 'Player com play, pausa, barra para pular trechos e duração'] },
-  { id: 'emojis', title: 'Emojis do seu jeito', text: 'Um painel com mais de 1.800 emojis, em categorias, com busca em português e os mais usados no topo.',
-    points: ['Entram onde o cursor está, quantos quiser', 'O painel continua aberto enquanto você escolhe', 'Mensagem só de emojis aparece grande'] },
-  { id: 'figurinhas', title: 'Figurinhas', text: 'Monte a sua coleção pessoal e mande figurinhas com um toque, nas conversas e nos canais.',
-    points: ['Importe do aparelho (WEBP, PNG, JPEG e GIF animado), inclusive as do WhatsApp', 'Favorite e mude a ordem em “Organizar”', 'Até 200 figurinhas, só suas'] },
-  { id: 'criar', title: 'Criar figurinha', text: 'Transforme qualquer foto em figurinha sem sair do chat e veja o resultado antes de salvar.',
-    points: ['Arraste e use o zoom para enquadrar', 'Quadrado, arredondado ou círculo', 'Remoção de fundo liso e pré-visualização'] },
-];
+/** Novidades para abrir sozinhas: no ar, ainda não vistas e publicadas depois que a conta foi criada (conta nova não recebe o passado). */
+export function pendingNovidades(list: Aviso[], read: string[], accountCreatedAt?: string | null): Aviso[] {
+  const created = accountCreatedAt ? new Date(accountCreatedAt).getTime() : NaN;
+  return list
+    .filter(aviso => !read.includes(aviso.id))
+    .filter(aviso => Number.isNaN(created) || new Date(aviso.date).getTime() >= created)
+    .sort((a, b) => a.date.localeCompare(b.date)); // da mais antiga para a mais nova, como uma história
+}
 
 export const nextLabel = (index: number, total: number) => (index >= total - 1 ? 'Fechar' : 'Próximo');
-export const clampSlide = (index: number, total: number) => Math.min(Math.max(index, 0), total - 1);
+export const clampSlide = (index: number, total: number) => Math.min(Math.max(index, 0), Math.max(total - 1, 0));
+
+/** Evento que o sino dispara para abrir a janela numa novidade específica (ou em todas as que estão no ar). */
+export const OPEN_EVENT = 'nacall-open-novidades';
+/** Evento que a janela dispara depois de marcar novidades como vistas, para o sino tirar a bolinha. */
+export const READ_EVENT = 'nacall-avisos-lidos';

@@ -179,8 +179,6 @@ input[aria-invalid=true]{border-color:var(--error)}
  .whatsnew-slide{min-height:0;padding:6px 18px 10px;overflow:auto}
  .whatsnew-slide h2{font-size:19px;margin:10px 0 6px}
  .whatsnew-slide>p{font-size:13px;margin-bottom:8px}
- .whatsnew-slide ul{font-size:12px}
- .whatsnew-visual{height:140px;padding:10px}
  .whatsnew-foot{padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:8px}
  .whatsnew-foot>button{min-width:84px;padding:8px 10px;font-size:13px}
 }

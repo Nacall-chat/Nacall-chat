@@ -5,7 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { DM, Profile } from '@/lib/types';
 import { ago, badgeText, previewOf, unreadTotal, type UnreadDm } from '@/lib/unread';
 import { avisoDate, avisosKey, fetchAvisos, liveAvisos, parseAvisosRead, trackVersion, unreadAvisos, withRead, type Aviso } from '@/lib/avisos';
-import { UPDATE_ID, whatsNewKey } from '@/lib/novidades';
+import { OPEN_EVENT, READ_EVENT } from '@/lib/novidades';
 import { playChime, primeSound, setSoundEnabled, soundEnabled } from '@/lib/notify-sound';
 import { Avatar } from '@/components/social/avatar';
 
@@ -48,9 +48,7 @@ function useAvisos(db: SupabaseClient) {
 
 function readAvisos(userId: string): string[] {
   try {
-    const stored = parseAvisosRead(localStorage.getItem(avisosKey(userId)));
-    // Quem já viu o carrossel de novidades não recebe esse aviso como novo.
-    return localStorage.getItem(whatsNewKey(userId)) === '1' ? withRead(stored, [UPDATE_ID]) : stored;
+    return parseAvisosRead(localStorage.getItem(avisosKey(userId)));
   } catch { return []; }
 }
 
@@ -68,6 +66,8 @@ export function NotificationBell({ db, userId, me, items, dms, profiles, getName
   const avisos = useAvisos(db);
 
   useEffect(() => { setRead(readAvisos(userId)); setSound(soundEnabled()); }, [userId]);
+  // A janela de Novidades marca como vistas: o sino relê a lista e tira a bolinha.
+  useEffect(() => { const sync = () => setRead(readAvisos(userId)); window.addEventListener(READ_EVENT, sync); return () => window.removeEventListener(READ_EVENT, sync); }, [userId]);
   useEffect(() => {
     if (!open) return;
     const outside = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
@@ -99,7 +99,7 @@ export function NotificationBell({ db, userId, me, items, dms, profiles, getName
     setSoundEnabled(next);
     if (next) { primeSound(); playChime(); } // toca uma vez para a pessoa ouvir como é
   }
-  function openSlides() { setOpen(false); window.dispatchEvent(new Event('nacall-open-novidades')); }
+  function openSlides(id: string) { setOpen(false); window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: { id } })); }
 
   const label = count > 0 ? `Notificações: ${count} novas` : 'Notificações';
   return <div className="bell-wrap" ref={root}>
@@ -125,7 +125,7 @@ export function NotificationBell({ db, userId, me, items, dms, profiles, getName
         {!avisos.length && <p className="bell-empty">Nenhuma novidade nos últimos dias.</p>}
         {avisos.map(aviso => <article className="bell-item bell-aviso" key={aviso.id}>
           <Sparkles size={18} aria-hidden="true" />
-          <div className="bell-text"><strong>{aviso.title}{fresh.current.has(aviso.id) && <i className="bell-new" aria-label="Novo" />}</strong><small>{avisoDate(aviso.date)}</small><p>{aviso.text}</p>{aviso.slides && <button type="button" className="link small" onClick={openSlides}>Ver novidades</button>}</div>
+          <div className="bell-text"><strong>{aviso.title}{fresh.current.has(aviso.id) && <i className="bell-new" aria-label="Novo" />}</strong><small>{avisoDate(aviso.date)}</small><p>{aviso.text}</p><button type="button" className="link small" onClick={() => openSlides(aviso.id)}>Ver em destaque</button></div>
         </article>)}
       </div>
     </div>}
