@@ -23,7 +23,7 @@ test('trecho da citação: texto curto numa linha, áudio e figurinha com rótul
 });
 
 test('site e app: responder envia reply_to, mostram citação, chips e ações',async()=>{
- const app=await read('src/components/app.tsx');
+ const app=await read('src/components/shell/app.tsx');
  assert.match(app,/reply_to: replyTo\.id/,'o site envia a resposta');
  assert.match(app,/<ReplyQuote /);assert.match(app,/<ReactionBar /);assert.match(app,/<MessageActions /);assert.match(app,/<ReplyBar /);
  const mobile=await read('apps/mobile/src/features/chat/chat-screen.tsx');

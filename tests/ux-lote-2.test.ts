@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {checkoutReturn,checkoutReturnMessage,withoutCheckout} from '../src/lib/checkout-return';
-import {checkoutBody} from '../src/lib/asaas-server';
+import {checkoutBody} from '../src/lib/server/asaas-server';
 
 const read=(path:string)=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
@@ -23,21 +23,21 @@ test('volta do checkout: limpa só o parâmetro checkout',()=>{
 });
 
 test('app abre a Loja com aviso quando volta do checkout',()=>{
- const app=read('src/components/app.tsx');
+ const app=read('src/components/shell/app.tsx');
  assert.match(app,/checkoutReturn\(/);
  assert.match(app,/setHomeView\('store'\)/);
  assert.match(app,/withoutCheckout\(/);
 });
 
 test('banner de 2FA abre Segurança com o 2FA primeiro',()=>{
- const app=read('src/components/app.tsx');
+ const app=read('src/components/shell/app.tsx');
  assert.match(app,/setSettingsTab\('2fa'\)/);
- const mfa=read('src/components/mfa.tsx');
+ const mfa=read('src/components/auth/mfa.tsx');
  assert.match(mfa,/focus2fa\?<>\{twoFactor\}<hr\/>\{password\}<\/>/);
 });
 
 test('Comunidades: convite e criar no topo, sem formulário de amigo duplicado',()=>{
- const app=read('src/components/app.tsx');
+ const app=read('src/components/shell/app.tsx');
  assert.doesNotMatch(app,/Never #00001 ou @username/);
  assert.doesNotMatch(app,/Chamar pro squad/);
  assert.match(app,/Cole o link ou código do convite/);
@@ -45,5 +45,5 @@ test('Comunidades: convite e criar no topo, sem formulário de amigo duplicado',
 });
 
 test('rodapé da landing não pede doação para uma chave que não existe',()=>{
- assert.doesNotMatch(read('src/components/landing.tsx'),/Chave em breve/);
+ assert.doesNotMatch(read('src/components/shell/landing.tsx'),/Chave em breve/);
 });

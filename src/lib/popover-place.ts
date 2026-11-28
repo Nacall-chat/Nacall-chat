@@ -5,7 +5,7 @@
  * - na vertical o topo do cartão acompanha o topo do clicado (e sobe se faltar espaço embaixo).
  */
 export type Box = { left: number; right: number; top: number; bottom: number };
-export type Size = { width: number; height: number };
+type Size = { width: number; height: number };
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, Math.max(min, max)));
 

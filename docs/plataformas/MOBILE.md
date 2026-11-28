@@ -27,7 +27,7 @@
 | Voz e vídeo | **LiveKit** (`livekit-client`, `@livekit/components-react`; token gerado no servidor com `livekit-server-sdk`) |
 | Pagamentos | **Asaas** (Pix/cartão, webhook), produtos cosméticos Jacall Plus e Call Pro |
 | Hospedagem | **Vercel** (HML = `release`, PRD = `main`, publicação por "Run workflow") |
-| Desktop | **Electron** (`desktop/`, Windows) que abre o site |
+| Desktop | **Electron** (`apps/desktop/`, Windows) que abre o site |
 | Testes | `node:test` via `tsx` (35 arquivos, inclui testes de banco com PGlite e RLS) |
 | Gerenciador | **pnpm 11**, Node ≥ 22 |
 
@@ -192,7 +192,7 @@ O Expo DOM (`'use dom'`) renderiza um componente **web** dentro do app, numa Web
 ```
 Nacall-chat/
 ├─ src/ …                    site atual (NÃO muda)
-├─ desktop/ …                app Windows (NÃO muda)
+├─ apps/desktop/ …           app Windows (Electron)
 ├─ supabase/ …               migrations (só mudam com aprovação, aditivas)
 ├─ docs/plataformas/MOBILE.md  este documento
 └─ apps/mobile/              NOVO — independente da raiz

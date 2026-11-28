@@ -18,7 +18,7 @@ test('UXA-011: no login do celular o mascote sai de cima do título e do texto',
  assert.match(css,/\.auth-story \.mascot-hero\{position:relative;right:auto;bottom:auto;width:100%;height:auto/,'em fluxo normal, não mais absoluto sobre o texto');
  const globals=await read('src/styles/globals.css');
  assert.match(globals,/\.mascot-hero\{position:absolute;right:-5px;bottom:65px/,'o motivo: ele era absoluto e cobria o título');
- const auth=await read('src/components/auth.tsx');
+ const auth=await read('src/components/auth/auth.tsx');
  assert.match(auth,/<div className="mascot-hero" aria-hidden="true">/,'o mascote segue decorativo');
 });
 

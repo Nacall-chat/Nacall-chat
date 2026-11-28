@@ -19,7 +19,7 @@ O `README.md` da raiz explica como rodar o projeto; o `CONTRIBUTING.md`, como co
 
 ## Plataformas
 - [plataformas/MOBILE.md](plataformas/MOBILE.md): plano do app Android e iOS (`apps/mobile`).
-- [plataformas/WINDOWS.md](plataformas/WINDOWS.md): app desktop para Windows (`desktop/`).
+- [plataformas/WINDOWS.md](plataformas/WINDOWS.md): app desktop para Windows (`apps/desktop/`).
 
 ## Qualidade
 - [qualidade/VERIFICATION.md](qualidade/VERIFICATION.md): evidências de verificação.

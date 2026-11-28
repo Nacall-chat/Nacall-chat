@@ -4,7 +4,7 @@ import { useMediaDeviceSelect } from '@livekit/components-react';
 import { Camera, CameraOff, Check, ChevronUp, Headphones, Mic, MicOff, MonitorOff, MonitorUp, Music2, PhoneOff, Settings2, VolumeX, Wifi } from 'lucide-react';
 import { buildDeviceList, outputSelectionSupported, pickDevice, saveMicPrefs } from '@/lib/mic';
 
-export type VoiceBarProps = {
+type VoiceBarProps = {
   /** `side`: cartão na barra lateral (desktop). `dock`: barra compacta acima do menu de baixo (celular). */
   variant: 'side' | 'dock';
   name: string;

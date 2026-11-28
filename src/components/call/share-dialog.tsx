@@ -3,7 +3,7 @@ import {useEffect,useRef} from 'react';
 import {createPortal} from 'react-dom';
 import {AppWindow,Monitor,MonitorUp,PanelTop,X} from 'lucide-react';
 import {SHARE_SURFACES,type ShareSurface} from '@/lib/screen-share';
-import {usePreferences} from './preferences';
+import {usePreferences} from '@/components/shell/preferences';
 
 type Option<T extends number>={value:T;label:string;hint:string};
 

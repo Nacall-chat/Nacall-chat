@@ -21,8 +21,8 @@ import '@/styles/profile-sheet.css';
 import '@/styles/landing-download.css';
 import '@/styles/rail-popover.css';
 import '@/styles/theme-fixes.css';
-import { PreferencesProvider } from '@/components/preferences';
-import { MicGateProvider } from '@/components/mic-gate';
+import { PreferencesProvider } from '@/components/shell/preferences';
+import { MicGateProvider } from '@/components/call/mic-gate';
 export const metadata: Metadata = { manifest:'/manifest.webmanifest', applicationName:'NACALL', appleWebApp:{capable:true,title:'NACALL',statusBarStyle:'black-translucent'}, title: 'NACALL · A call é sua. A resenha é nossa.', description: 'Junta o squad, abre o mic e vem pra resenha com o mascote JACALL. Voz, vídeo, comunidades e música para sua galera.', icons: { icon:[{url:'/brand/jacall-avatar.webp?v=3',type:'image/webp'}], shortcut:'/brand/jacall-avatar.webp?v=3',apple:'/brand/jacall-avatar.webp?v=3' } };
 // No Chrome do Android o teclado virtual passa a redimensionar a página (como no iOS): o campo de mensagem e os de login ficam acima do teclado.
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, interactiveWidget: 'resizes-content' };

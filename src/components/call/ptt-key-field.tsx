@@ -2,7 +2,7 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import {Keyboard,RotateCcw} from 'lucide-react';
 import {DEFAULT_PTT_KEY,isDefaultPttKey,validatePttKey} from '@/lib/ptt-key';
-import {usePreferences} from './preferences';
+import {usePreferences} from '@/components/shell/preferences';
 
 type Message={tone:'error'|'warn'|'ok';text:string};
 

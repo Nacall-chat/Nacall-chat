@@ -6,9 +6,10 @@ Requires Pillow; run during the Windows GitHub Actions build.
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
+DESKTOP = Path(__file__).resolve().parents[1]
+ROOT = DESKTOP.parents[1]
 source = ROOT / "public" / "brand" / "jacall-avatar.webp"
-destination = ROOT / "desktop" / "build" / "icon.ico"
+destination = DESKTOP / "build" / "icon.ico"
 destination.parent.mkdir(parents=True, exist_ok=True)
 
 with Image.open(source) as original:

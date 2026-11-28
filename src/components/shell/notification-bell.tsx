@@ -7,7 +7,7 @@ import { ago, badgeText, previewOf, unreadTotal, type UnreadDm } from '@/lib/unr
 import { avisoDate, avisosKey, fetchAvisos, liveAvisos, parseAvisosRead, trackVersion, unreadAvisos, withRead, type Aviso } from '@/lib/avisos';
 import { UPDATE_ID, whatsNewKey } from '@/lib/novidades';
 import { playChime, primeSound, setSoundEnabled, soundEnabled } from '@/lib/notify-sound';
-import { Avatar } from './avatar';
+import { Avatar } from '@/components/social/avatar';
 
 /** Há uma versão nova no ar? A primeira consulta a /api/version é a versão desta aba; confere de novo a cada 5 minutos e quando a aba volta ao foco. Em desenvolvimento (sem versão) nunca avisa. */
 function useNewVersion() {

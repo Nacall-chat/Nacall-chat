@@ -1,6 +1,6 @@
 import {z} from 'zod';
-import {adminClient,allow,emailPending,needsSecondFactor,reply,serverEnv,sessionUser} from '@/lib/auth-server';
-import {asaasConfig,asaasRequest,checkoutBody,checkoutIdSchema,checkoutUrl,products,productSchema} from '@/lib/asaas-server';
+import {adminClient,allow,emailPending,needsSecondFactor,reply,serverEnv,sessionUser} from '@/lib/server/auth-server';
+import {asaasConfig,asaasRequest,checkoutBody,checkoutIdSchema,checkoutUrl,products,productSchema} from '@/lib/server/asaas-server';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 export async function GET(request:Request){

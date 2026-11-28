@@ -16,7 +16,7 @@ No GitHub: **Actions → Desktop · Build Windows → executar workflow (branch 
 Localmente no Windows com Node 22 ou mais recente:
 
 ```powershell
-cd desktop
+cd apps/desktop
 npm install
 npm run check
 python -m pip install Pillow==11.3.0
@@ -24,7 +24,7 @@ python scripts/make_icon.py
 npm run dist:win
 ```
 
-Arquivos saem em `desktop/dist`.
+Arquivos saem em `apps/desktop/dist`.
 
 ## Limites e próximos passos
 - **Build sem assinatura digital:** Windows SmartScreen pode exibir aviso de editor desconhecido. Não desative o antivírus nem ignore avisos de procedência de arquivos de terceiros; baixe apenas dos Actions oficiais. Distribuição pública exige certificado e assinatura.

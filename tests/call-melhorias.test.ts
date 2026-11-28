@@ -44,7 +44,7 @@ test('a chave só muda quando algum sinal muda',()=>{
 });
 
 test('a barra lateral mostra AO VIVO e os ícones ao lado do nome, e o servidor envia os sinais',async()=>{
- const app=await read('src/components/app.tsx'),rooms=await read('src/lib/livekit-rooms.ts'),voice=await read('src/components/voice.tsx');
+ const app=await read('src/components/shell/app.tsx'),rooms=await read('src/lib/server/livekit-rooms.ts'),voice=await read('src/components/call/voice.tsx');
  assert.match(app,/<LiveBadge\/>/);
  assert.match(app,/<PersonStateIcons muted=\{flags\.muted\} deaf=\{flags\.deaf\}\/>/);
  assert.match(rooms,/personFlags\(/);
@@ -60,7 +60,7 @@ test('o aviso de saída da call antiga não derruba a nova',()=>{
 });
 
 test('clicar em outra sala de voz troca de call, em vez de pedir para sair antes',async()=>{
- const app=await read('src/components/app.tsx');
+ const app=await read('src/components/shell/app.tsx');
  assert.doesNotMatch(app,/Saia da chamada atual/);
  assert.match(app,/<Voice key=\{voice\.channelId\}/,'a sala nova monta uma conexão nova e desconecta a antiga');
  assert.match(app,/leave=\{\(\)=>leaveCall\(voice\.channelId\)\}/);
@@ -69,7 +69,7 @@ test('clicar em outra sala de voz troca de call, em vez de pedir para sair antes
 
 // ---- tela cheia com X e botões do topo ----
 test('a tela cheia da transmissão vira X e sai da tela cheia',async()=>{
- const voice=await read('src/components/voice.tsx');
+ const voice=await read('src/components/call/voice.tsx');
  assert.match(voice,/fullscreenchange/);
  assert.match(voice,/Sair da tela cheia/);
  assert.match(voice,/document\.exitFullscreen\(\)/);
@@ -77,14 +77,14 @@ test('a tela cheia da transmissão vira X e sai da tela cheia',async()=>{
 });
 
 test('os dois botões confusos do topo da call saíram',async()=>{
- const voice=await read('src/components/voice.tsx'),app=await read('src/components/app.tsx');
+ const voice=await read('src/components/call/voice.tsx'),app=await read('src/components/shell/app.tsx');
  assert.doesNotMatch(voice,/Minimizar a call|Recolher call|Expandir call/);
  assert.doesNotMatch(app,/minimizeCall/);
 });
 
 // ---- janela própria antes do seletor do navegador ----
 test('compartilhar tela abre a janela do NACALL antes do seletor do navegador; parar é direto',async()=>{
- const voice=await read('src/components/voice.tsx'),dialog=await read('src/components/share-dialog.tsx');
+ const voice=await read('src/components/call/voice.tsx'),dialog=await read('src/components/call/share-dialog.tsx');
  assert.match(voice,/const toggleScreen=\(\)=>\{if\(isScreenShareEnabled\)\{void action\(\(\)=>localParticipant\.setScreenShareEnabled\(false\)\);return;\}if\(!canShareScreen\(\)\)\{report\(SCREEN_UNSUPPORTED_MESSAGE\);return;\}setShareOpen\(true\);\}/);
  assert.match(voice,/const startScreen=\(surface:ShareSurface\)=>\{setShareOpen\(false\);/);
  assert.match(voice,/<ShareDialog onClose=/);

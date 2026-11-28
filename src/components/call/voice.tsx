@@ -4,9 +4,9 @@ import {LiveKitRoom,RoomAudioRenderer,StartAudio,useParticipants,useSpeakingPart
 import {RemoteParticipant,Track,ConnectionState,RoomEvent} from 'livekit-client';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {Mic,MicOff,Headphones,HeadphoneOff,VolumeX,MonitorUp,MonitorOff,Eye,LogOut,PhoneOff,Settings2,Wifi,Maximize2,X,Volume2,Camera,CameraOff,Music2,AudioLines,Users,Keyboard} from 'lucide-react';
-import {usePreferences} from './preferences';
+import {usePreferences} from '@/components/shell/preferences';
 import {readMicPrefs,saveMicPrefs} from '@/lib/mic';
-import {Avatar,avatarUrl} from './avatar';
+import {Avatar,avatarUrl} from '@/components/social/avatar';
 import {liveCamera} from '@/lib/camera';
 import {clampVolume,countViewers,focusStream,isWatching,openStreamSid,reconcileScreenSubscriptions,viewersLabel,watchingValue,WATCH_ATTRIBUTE,type WatchState} from '@/lib/stream';
 import {needsThumb,thumbSrc,THUMB_ATTRIBUTE} from '@/lib/stream-thumb';

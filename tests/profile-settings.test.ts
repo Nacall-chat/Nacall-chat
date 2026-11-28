@@ -10,17 +10,17 @@ test('ajustes no celular: tela toda, abas em grade sem rolagem lateral e rótulo
  assert.match(mobile,/dialog\.settings-panel\[open\]\{[^}]*width:100vw[^}]*height:100dvh/,'tela toda');
  assert.match(mobile,/\.settings-layout>nav\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)[^}]*overflow:visible/,'quatro abas na largura, sem rolar');
  assert.match(mobile,/\.tab-full\{display:none\}/);
- const tsx=await read('src/components/profile-settings.tsx');
+ const tsx=await read('src/components/social/profile-settings.tsx');
  for(const short of ['Perfil','Voz'])assert.ok(tsx.includes(`'${short}']`)||tsx.includes(`'${short}'`),`rótulo curto ${short}`);
  assert.match(tsx,/aria-label=\{label\}/,'o nome completo continua acessível');
 });
 
 test('perfil: capa com a foto por cima, botões de trocar dentro da imagem e salvar fixo',async()=>{
- const tsx=await read('src/components/profile-settings.tsx');
+ const tsx=await read('src/components/social/profile-settings.tsx');
  assert.match(tsx,/className="profile-hero"/);
  assert.match(tsx,/className="avatar-edit-btn"/);
  assert.match(tsx,/className="save-bar"/);
- const cover=await read('src/components/profile-cover-editor.tsx');
+ const cover=await read('src/components/social/profile-cover-editor.tsx');
  assert.match(cover,/className={`cover-actions /);
  assert.match(cover,/aria-label="Remover capa"/);
  const css=await read('src/styles/profile-settings.css');
@@ -34,7 +34,7 @@ test('botões da capa: mesma altura, lixeira quadrada e mão do mouse em todos',
  assert.match(css,/\.cover-action\.icon-only\{width:36px/,'lixeira só com ícone, quadrada');
  assert.match(css,/\.cover-action,\.cover-action \*\{cursor:pointer\}/,'mão do mouse em todo o botão');
  assert.match(css,/\.cover-action input,\.avatar-edit-btn input\{[^}]*pointer-events:none/,'o campo escondido não rouba o cursor');
- assert.match(await read('src/components/profile-cover-editor.tsx'),/className="cover-action icon-only"/);
+ assert.match(await read('src/components/social/profile-cover-editor.tsx'),/className="cover-action icon-only"/);
 });
 
 test('barra lateral: o avatar do perfil não divide a linha com o nome; lista da call à esquerda e com barra curta',async()=>{
@@ -45,7 +45,7 @@ test('barra lateral: o avatar do perfil não divide a linha com o nome; lista da
 });
 
 test('capa: um lápis abre a câmera e a lixeira ao lado, só com ícones, e fecha ao tocar fora ou com Esc',async()=>{
- const tsx=await read('src/components/profile-cover-editor.tsx');
+ const tsx=await read('src/components/social/profile-cover-editor.tsx');
  assert.match(tsx,/aria-label="Editar capa" aria-expanded=\{open\}/,'o lápis é o botão que abre');
  assert.match(tsx,/inert=\{!open\}/,'fechado, os botões não recebem foco');
  assert.match(tsx,/pointerdown/,'fecha ao tocar fora');

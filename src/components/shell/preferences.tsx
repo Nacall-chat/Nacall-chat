@@ -5,7 +5,7 @@ import {DEFAULT_PTT_KEY,parsePttKey,type PttKey} from '@/lib/ptt-key';
 import {parseOptionalKey} from '@/lib/voice-binds';
 type Theme='dark'|'light'|'system';
 type Preferences={noiseSuppression:boolean;echoCancellation:boolean;autoGainControl:boolean;pushToTalk:boolean;pushToTalkKey:PttKey;muteKey:PttKey|null;deafenKey:PttKey|null;shareAudio:boolean;joinSound:boolean;screenFps:15|30;screenHeight:720|1080};
-export const voiceDefaults:Preferences={noiseSuppression:true,echoCancellation:true,autoGainControl:true,pushToTalk:false,pushToTalkKey:{...DEFAULT_PTT_KEY},muteKey:null,deafenKey:null,shareAudio:true,joinSound:true,screenFps:30,screenHeight:720};
+const voiceDefaults:Preferences={noiseSuppression:true,echoCancellation:true,autoGainControl:true,pushToTalk:false,pushToTalkKey:{...DEFAULT_PTT_KEY},muteKey:null,deafenKey:null,shareAudio:true,joinSound:true,screenFps:30,screenHeight:720};
 const Context=createContext({theme:'dark' as Theme,setTheme:(_t:Theme)=>{},voice:voiceDefaults,setVoice:(_p:Partial<Preferences>)=>{}});
 export function PreferencesProvider({children}:{children:ReactNode}){
  const[theme,setTheme]=useState<Theme>('dark');const[voice,setVoiceState]=useState(voiceDefaults);const[loaded,setLoaded]=useState(false);

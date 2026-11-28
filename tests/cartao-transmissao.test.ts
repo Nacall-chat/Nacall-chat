@@ -10,8 +10,8 @@ test('cartão da transmissão: a pílula sobre a imagem não vale para ele (o ro
 });
 
 test('seu cartão de transmissão mostra a sua tela ao vivo quando não há prévia publicada (ex.: sozinho na sala)',async()=>{
- const tile=await read('src/components/stream-tile.tsx');
+ const tile=await read('src/components/call/stream-tile.tsx');
  assert.ok(tile.includes('isLocal&&localTrack?<LocalPreview track={localTrack}/>'),'sem prévia publicada, o seu cartão usa a sua tela ao vivo');
  assert.ok(tile.includes('video.srcObject=new MediaStream([track])'));
- assert.ok((await read('src/components/voice.tsx')).includes('localTrack={p.isLocal?share.publication.track?.mediaStreamTrack:undefined}'));
+ assert.ok((await read('src/components/call/voice.tsx')).includes('localTrack={p.isLocal?share.publication.track?.mediaStreamTrack:undefined}'));
 });

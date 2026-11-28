@@ -1,8 +1,8 @@
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 import { createHash, createHmac, randomInt } from 'node:crypto';
-import { usernameKey, usernamePattern } from './validation';
+import { usernameKey, usernamePattern } from '@/lib/validation';
 export const reply = (data: unknown, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
-export type ServerEnv = { url: string; pub: string; secret: string };
+type ServerEnv = { url: string; pub: string; secret: string };
 export function serverEnv(): ServerEnv | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, pub = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, secret = process.env.SUPABASE_SERVICE_ROLE_KEY;
   return url && pub && secret ? { url, pub, secret } : null;
@@ -32,7 +32,7 @@ export function jwtClaims(token: string): { aal?: string; [key: string]: unknown
   try { return JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString('utf8')); } catch { return {}; }
 }
 export const hasVerifiedFactor = (user: Pick<User, 'factors'>) => !!user.factors?.some(f => f.status === 'verified');
-export type SessionInfo = { token: string; user: User; aal: 'aal1' | 'aal2'; mfa: boolean };
+type SessionInfo = { token: string; user: User; aal: 'aal1' | 'aal2'; mfa: boolean };
 /** Valida o Bearer no Supabase e informa o nível da sessão (aal2 = o 2FA já foi confirmado nela). */
 export async function sessionUser(request: Request, env: ServerEnv): Promise<SessionInfo | null> {
   const auth = request.headers.get('authorization');
@@ -44,7 +44,7 @@ export async function sessionUser(request: Request, env: ServerEnv): Promise<Ses
 }
 /** Conta com 2FA ativo só passa com sessão aal2. */
 export const needsSecondFactor = (s: Pick<SessionInfo, 'mfa' | 'aal'>) => s.mfa && s.aal !== 'aal2';
-export type MailError = 'rate' | 'delivery' | 'other';
+type MailError = 'rate' | 'delivery' | 'other';
 /** O que fazer com o erro de um pedido que dispara email: esperar (limite de envio), avisar que o email não saiu (SMTP recusado, provedor fora, rede) ou tratar como erro de quem digitou. */
 export function classifyMailError(error: { status?: number; code?: string }): MailError {
   const status = error.status ?? 0;
@@ -56,7 +56,7 @@ export function classifyMailError(error: { status?: number; code?: string }): Ma
 export const emailAlreadyRegistered = (user: Pick<User, 'identities'> | null | undefined) => !!user && Array.isArray(user.identities) && user.identities.length === 0;
 /** Log do servidor (Vercel) só com o essencial: nunca email, IP, senha ou o texto do erro. */
 export function logAuthFailure(action: string, error: { status?: number; code?: string }) { console.error(`[auth] ${action} falhou: status=${error.status ?? '?'} code=${error.code ?? '?'}`); }
-export type EmailStatus = 'confirmed' | 'unconfirmed' | 'none';
+type EmailStatus = 'confirmed' | 'unconfirmed' | 'none';
 /** Se o email já tem conta (função email_status, só service_role). Lança se a migration ainda não foi aplicada. */
 export async function emailStatus(admin: SupabaseClient, email: string): Promise<EmailStatus> {
   const { data, error } = await admin.rpc('email_status', { p_email: email });

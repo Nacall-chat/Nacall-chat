@@ -7,7 +7,7 @@ const read=(path:string)=>readFile(new URL(`../${path}`,import.meta.url),'utf8')
 // Auditoria de UX do site no celular, lote 4 (UXA-007): lista de membros na gaveta.
 
 test('UXA-007: a lista de membros também aparece na gaveta, com a mesma linha da coluna da direita',async()=>{
- const app=await read('src/components/app.tsx');
+ const app=await read('src/components/shell/app.tsx');
  assert.match(app,/const memberRow = \(id: string\) => <div className="member" key=\{id\}>/,'uma linha só, reaproveitada');
  assert.equal((app.match(/<div className="member" key=/g)??[]).length,1,'a linha não foi duplicada');
  assert.match(app,/<aside className="members">[\s\S]*\.map\(memberRow\)\}/,'a coluna da direita usa a mesma linha');

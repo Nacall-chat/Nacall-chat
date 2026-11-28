@@ -1,7 +1,7 @@
 import {RoomServiceClient} from 'livekit-server-sdk';
-import {nextRoomStart,type RoomSnapshot} from './room-clock';
-import {personFlags} from './room-people';
-export function roomService(){return new RoomServiceClient(process.env.LIVEKIT_URL!.replace(/^wss:/,'https:').replace(/^ws:/,'http:'),process.env.LIVEKIT_API_KEY!,process.env.LIVEKIT_API_SECRET!);}
+import {nextRoomStart,type RoomSnapshot} from '@/lib/room-clock';
+import {personFlags} from '@/lib/room-people';
+function roomService(){return new RoomServiceClient(process.env.LIVEKIT_URL!.replace(/^wss:/,'https:').replace(/^ws:/,'http:'),process.env.LIVEKIT_API_KEY!,process.env.LIVEKIT_API_SECRET!);}
 export async function roomSnapshots(ids:string[]):Promise<RoomSnapshot[]>{
  const service=roomService();const rooms=await service.listRooms(ids.map(id=>`channel-${id}`));
  return Promise.all(ids.map(async channelId=>{const name=`channel-${channelId}`;const room=rooms.find(r=>r.name===name);if(!room)return {channelId,startedAt:null,count:0,participants:[]};

@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 const read=(p:string)=>readFile(new URL(`../${p}`,import.meta.url),'utf8');
 
 test('site: estado da conexão colorido, aviso de reconexão e barra do palco só no celular',async()=>{
- const voice=await read('src/components/voice.tsx');
+ const voice=await read('src/components/call/voice.tsx');
  assert.match(voice,/className=\{`connection-state \$\{tone\}`\}/);
  assert.match(voice,/connection!==ConnectionState\.Connected&&<div className=\{`call-conn-banner \$\{tone\}`\} role="status">/);
  const css=await read('src/styles/theme-fixes.css');

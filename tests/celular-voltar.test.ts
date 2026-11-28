@@ -53,7 +53,7 @@ test('UXA-005: se o navegador não avisar a devolução, o contador zera e não 
 });
 
 test('UXA-005: o app liga o Voltar só no celular, na ordem gaveta, conversa, call',async()=>{
- const app=await read('src/components/app.tsx');
+ const app=await read('src/components/shell/app.tsx');
  assert.match(app,/useBackButton\(compactBar && \(mobileNavOpen \|\| Boolean\(target\) \|\| inCallView\), \(\) => \{ if \(mobileNavOpen\) setMobileNavOpen\(false\); else if \(target\) setTarget\(null\); else setCallView\(false\); \}\);/);
  const hook=await read('src/hooks/use-back-button.ts');
  assert.match(hook,/addEventListener\('popstate'/);

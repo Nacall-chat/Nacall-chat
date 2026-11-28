@@ -1,6 +1,6 @@
 import {z} from 'zod';
-import {adminClient,reply,serverEnv} from '@/lib/auth-server';
-import {asaasConfig,asaasRequest,authorizedWebhook,eventSchema,paymentSchema,paymentState} from '@/lib/asaas-server';
+import {adminClient,reply,serverEnv} from '@/lib/server/auth-server';
+import {asaasConfig,asaasRequest,authorizedWebhook,eventSchema,paymentSchema,paymentState} from '@/lib/server/asaas-server';
 export const runtime='nodejs';
 export async function POST(request:Request){
  const env=serverEnv(),cfg=asaasConfig();if(!env||!cfg)return reply({error:'Indisponível'},503);

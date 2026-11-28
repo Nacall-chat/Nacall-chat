@@ -39,7 +39,7 @@ Há três, e o nome começa com a área para ficar claro o que cada um faz na ab
 | --- | --- | --- | --- |
 | **PR · Verificar (typecheck, testes e build)** | `ci.yml` | A cada PR, e chamado pela Esteira | Typecheck, testes e build. É o "check" verde/vermelho dos PRs |
 | **Site · Esteira (HML e PRD)** | `esteira.yml` | Push em `release` ou `main`, e o botão **Run workflow** | Verifica e publica o **site**: `release` vai para HML (por push ou pelo botão); produção só pelo botão, com a branch `main` |
-| **Desktop · Build Windows** | `windows-desktop.yml` | Mudanças em `desktop/**`, ou manualmente | Gera o instalador do app de Windows. Não mexe no site |
+| **Desktop · Build Windows** | `windows-desktop.yml` | Mudanças em `apps/desktop/**`, ou manualmente | Gera o instalador do app de Windows. Não mexe no site |
 
 Só o segundo publica o site. Os comandos usam o nome do arquivo (por exemplo `gh run list --workflow esteira.yml`), que não muda.
 
@@ -130,4 +130,4 @@ Para ligar (uma vez só, nesta ordem):
 4. Actions → **Desktop · Build Windows** → *Run workflow* na branch **`main`**. Ao terminar, confira a release em `https://github.com/Nacall-chat/nacall-downloads/releases`.
 5. Vercel → projeto de produção (e de HML, se quiser testar lá) → Environment Variables: **`NEXT_PUBLIC_WINDOWS_DOWNLOAD_URL`** = `https://github.com/Nacall-chat/nacall-downloads/releases/latest/download/NACALL-Setup-x64.exe`. Publique de novo (Run workflow da Esteira): o botão sai de "Em breve" e passa a baixar.
 
-Depois disso, cada mudança em `desktop/` que chega na `main` publica uma versão nova sozinha. O instalador ainda **não tem assinatura digital**: o Windows mostra "O Windows protegeu o computador" (a landing explica como continuar). Para tirar o aviso é preciso um certificado de assinatura de código (EV ou OV), cadastrado como secret.
+Depois disso, cada mudança em `apps/desktop/` que chega na `main` publica uma versão nova sozinha. O instalador ainda **não tem assinatura digital**: o Windows mostra "O Windows protegeu o computador" (a landing explica como continuar). Para tirar o aviso é preciso um certificado de assinatura de código (EV ou OV), cadastrado como secret.

@@ -3,7 +3,7 @@
 Tudo usa o chat que já existia (`messages`, canais e DMs, Realtime). Não há segundo sistema de mensagens.
 
 ## Barra de envio
-`src/components/composer.tsx`: emojis/figurinhas · texto · microfone · enviar. O botão de enviar é compacto (só a seta, mesmas cores e hover). Gravar áudio troca a barra pela interface de gravação.
+`src/components/chat/composer.tsx`: emojis/figurinhas · texto · microfone · enviar. O botão de enviar é compacto (só a seta, mesmas cores e hover). Gravar áudio troca a barra pela interface de gravação.
 
 ## Mensagens de áudio
 - Gravação: `MediaRecorder` com o melhor formato que o navegador aceita (WebM/Opus, Ogg/Opus ou MP4/AAC, nessa ordem; sem suporte declarado, usa o padrão do navegador), 48 kbps, no máximo 5 minutos. A permissão do microfone é pedida ao tocar no microfone. Nunca envia sozinho: o envio só acontece ao tocar na seta; a lixeira cancela. Se o envio falhar, o áudio fica guardado na barra para tentar de novo.
@@ -12,14 +12,14 @@ Tudo usa o chat que já existia (`messages`, canais e DMs, Realtime). Não há s
 - Excluir a mensagem apaga também o arquivo (a pessoa é a dona da pasta).
 
 ## Microfone (call e áudio)
-`src/components/mic-gate.tsx` mostra uma janela do NACALL antes de usar o microfone, tanto ao **entrar numa call** quanto ao **gravar áudio**:
+`src/components/call/mic-gate.tsx` mostra uma janela do NACALL antes de usar o microfone, tanto ao **entrar numa call** quanto ao **gravar áudio**:
 - Se o navegador ainda não liberou o microfone, a janela explica e o botão **Permitir microfone** chama o aviso do navegador (que o site não consegue substituir). Depois de liberado, a mesma janela lista as **entradas** (com barra de nível ao vivo) e as **saídas** de áudio (com tom de teste, onde o navegador permite escolher a saída) e tem **Cancelar** e **Usar este microfone**.
 - A escolha fica em `localStorage` (`nacall-mic`). Com a permissão liberada e a escolha feita, a call e o áudio entram direto, sem janela e sem novo aviso. O NACALL usa o aparelho salvo na call (LiveKit), nas gravações e na saída do player.
 - A janela volta a aparecer só se o navegador esquecer a permissão (por exemplo, "Permitir desta vez"; por isso o texto pede "Permitir ao visitar o site") ou se estiver bloqueada (a janela mostra como desbloquear). Em Configurações → Áudio, **Escolher microfone e saída de áudio** reabre a janela; trocar o aparelho em Ajustes da call também fica salvo.
 - Regras puras (etapas, lista de aparelhos, preferência salva) em `src/lib/mic.ts`, com testes.
 
 ## Emojis
-`src/components/chat-picker.tsx`. Painel flutuante com abas **Emojis** e **Figurinhas** (não fecha ao escolher). Biblioteca em português, ~1.900 emojis de Unicode até 15.1, em 9 categorias, com busca sem acento e recentes (por aparelho). Entram no cursor, quantos forem. A biblioteca é gerada por `node scripts/gerar-emojis.mjs` a partir do pacote `emojibase-data` (devDependency) em `src/lib/emoji-data.json` e só é baixada quando o painel abre. Mensagem só de emojis (até 8) aparece grande.
+`src/components/chat/chat-picker.tsx`. Painel flutuante com abas **Emojis** e **Figurinhas** (não fecha ao escolher). Biblioteca em português, ~1.900 emojis de Unicode até 15.1, em 9 categorias, com busca sem acento e recentes (por aparelho). Entram no cursor, quantos forem. A biblioteca é gerada por `node scripts/gerar-emojis.mjs` a partir do pacote `emojibase-data` (devDependency) em `src/lib/emoji-data.json` e só é baixada quando o painel abre. Mensagem só de emojis (até 8) aparece grande.
 
 ## Figurinhas
 - Coleção pessoal: tabela `stickers` (RLS: só o dono), arquivos no bucket privado `stickers`, até **200** por pessoa. O nome do arquivo (`<seu id>/<id da figurinha>.<ext>`) é gerado pelo banco; o upload só é aceito para a linha que o banco acabou de criar.
@@ -42,4 +42,4 @@ Limite conhecido: o Storage valida o `Content-Type` informado, não o conteúdo 
 `supabase/migrations/202611190001_audio_e_figurinhas.sql` (aditiva): colunas `kind`, `media_path`, `media_duration_ms` e `body` com padrão `''` em `messages`; troca `messages_body_check` por `messages_content_check`; tabela `stickers`; buckets `chat-audio` e `stickers`; funções `chat_media_readable`, `chat_media_in_use`, `chat_audio_upload_ok`, `reorder_stickers`; gatilhos de limite. O app antigo continua enviando só texto sem alteração. Aplique em HML e, depois de aprovada, em PRD **antes** do deploy do código.
 
 ## Novidades
-`src/components/whats-new.tsx` mostra uma vez por conta (chave em `localStorage`, `UPDATE_ID` em `src/lib/novidades.ts`) um carrossel com o que mudou. Para anunciar uma nova atualização, troque `UPDATE_ID` e os slides.
+`src/components/shell/whats-new.tsx` mostra uma vez por conta (chave em `localStorage`, `UPDATE_ID` em `src/lib/novidades.ts`) um carrossel com o que mudou. Para anunciar uma nova atualização, troque `UPDATE_ID` e os slides.

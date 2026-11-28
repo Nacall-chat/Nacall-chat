@@ -2,13 +2,13 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import {Keyboard,X} from 'lucide-react';
 import {checkBind,type BindName} from '@/lib/voice-binds';
-import {usePreferences} from './preferences';
+import {usePreferences} from '@/components/shell/preferences';
 
 type Message={tone:'error'|'warn'|'ok';text:string};
 
 /** Campo de um atalho opcional da call (microfone ou fone): captura a próxima tecla, recusa as problemáticas e as já usadas
  * por outro atalho, e deixa remover. Enquanto captura, a tecla é consumida aqui (nada dispara por baixo) e o Esc só cancela. */
-export function KeybindField({name,label}:{name:'muteKey'|'deafenKey';label:string}){
+function KeybindField({name,label}:{name:'muteKey'|'deafenKey';label:string}){
  const{voice,setVoice}=usePreferences();
  const key=voice[name];
  const[capturing,setCapturing]=useState(false);

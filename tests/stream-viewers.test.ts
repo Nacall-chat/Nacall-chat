@@ -93,13 +93,13 @@ test('só gasta CPU e rede com a prévia quando alguém na sala ainda não está
 
 // ---- interface ----
 test('o cartão da transmissão entra na grade dos participantes, logo depois de quem transmite',async()=>{
- const voice=await read('src/components/voice.tsx');
+ const voice=await read('src/components/call/voice.tsx');
  assert.doesNotMatch(voice,/stream-cards|stream-card"/,'a faixa larga saiu');
  assert.match(voice,/<StreamTile name=/);
  assert.match(voice,/<\/article>\{share\?\.publication&&<StreamTile/,'o cartão vem logo depois do cartão de quem transmite, dentro da mesma grade');
  assert.match(voice,/thumbSrc\(p\.attributes\[THUMB_ATTRIBUTE\]\)/);
  assert.match(voice,/className=\{`participants \$\{streamOpen\?'with-stream':''\}`\}/,'cartões só encolhem quando há transmissão aberta');
- const tile=await read('src/components/stream-tile.tsx');
+ const tile=await read('src/components/call/stream-tile.tsx');
  assert.match(tile,/className="participant stream-tile"/,'mesma base dos cartões dos participantes');
  assert.match(tile,/Assistir à transmissão de/);
  assert.match(tile,/<LiveBadge\/>/);
@@ -111,7 +111,7 @@ test('o cartão da transmissão entra na grade dos participantes, logo depois de
 });
 
 test('cada participante publica o que assiste e quem transmite publica a prévia, sem canal de dados',async()=>{
- const voice=await read('src/components/voice.tsx');
+ const voice=await read('src/components/call/voice.tsx');
  assert.match(voice,/setAttributes\(\{\[WATCH_ATTRIBUTE\]:watchingAttr\}\)/);
  assert.match(voice,/r\.publication\.isSubscribed&&isWatching\(/,'só conta quem está de fato inscrito na faixa');
  assert.match(voice,/useStreamThumbPublisher\(/);
@@ -126,7 +126,7 @@ test('cada participante publica o que assiste e quem transmite publica a prévia
 });
 
 test('a janela de compartilhar avisa que os outros veem uma prévia pequena antes de clicar em Assistir',async()=>{
- const dialog=await read('src/components/share-dialog.tsx');
+ const dialog=await read('src/components/call/share-dialog.tsx');
  assert.match(dialog,/prévia/i);
  assert.match(dialog,/Assistir/);
 });

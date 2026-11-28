@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
-import {authorizedWebhook,checkoutBody,paymentState,productSchema} from '../src/lib/asaas-server';
+import {authorizedWebhook,checkoutBody,paymentState,productSchema} from '../src/lib/server/asaas-server';
 test('checkout: preço fixo, pagamento avulso e referência interna',()=>{
  const body=checkoutBody('jacall-plus','order','https://nacall.site');
  assert.equal(body.items[0].value,9.9);

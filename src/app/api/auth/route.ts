@@ -1,6 +1,6 @@
 import { authSchema } from '@/lib/auth-schema';
 import { usernameKey } from '@/lib/validation';
-import { adminClient, allow, anonClient, classifyMailError, clientIp, emailAlreadyRegistered, emailStatus, logAuthFailure, reply, resolveEmail, serverEnv, usernameTakenByOther } from '@/lib/auth-server';
+import { adminClient, allow, anonClient, classifyMailError, clientIp, emailAlreadyRegistered, emailStatus, logAuthFailure, reply, resolveEmail, serverEnv, usernameTakenByOther } from '@/lib/server/auth-server';
 export const runtime = 'nodejs';
 const wrong = 'Usuário/email ou senha não conferem.';
 const tooMany = 'Muitas tentativas. Dá uma pausa de alguns minutos e tenta de novo.';

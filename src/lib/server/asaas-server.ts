@@ -5,7 +5,7 @@ export const products={
  'call-pro':{name:'Call Pro',cents:1490}
 } as const;
 export const productSchema=z.enum(['jacall-plus','call-pro']);
-export type ProductId=z.infer<typeof productSchema>;
+type ProductId=z.infer<typeof productSchema>;
 export function asaasConfig():{key:string;token:string;env:'sandbox'|'production';base:string}|null{
  const key=process.env.ASAAS_API_KEY,token=process.env.ASAAS_WEBHOOK_TOKEN,env=process.env.ASAAS_ENV;
  if(!key||!token||token.length<32||(env!=='sandbox'&&env!=='production'))return null;
@@ -15,7 +15,7 @@ export function asaasConfig():{key:string;token:string;env:'sandbox'|'production
  const base=env==='production'?'https://api.asaas.com/v3':'https://api-sandbox.asaas.com/v3';
  return {key,token,env,base};
 }
-export type AsaasConfig=NonNullable<ReturnType<typeof asaasConfig>>;
+type AsaasConfig=NonNullable<ReturnType<typeof asaasConfig>>;
 export function authorizedWebhook(actual:string|null,expected:string){
  if(!actual||expected.length<32)return false;
  const a=Buffer.from(actual),b=Buffer.from(expected);

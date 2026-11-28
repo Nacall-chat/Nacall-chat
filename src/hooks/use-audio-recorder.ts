@@ -2,10 +2,10 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {AUDIO_BITRATE,AUDIO_MAX_MS,pickAudioMime} from '@/lib/chat-media';
 import {micConstraint,microphoneError} from '@/lib/mic';
-import {useMicGate} from '@/components/mic-gate';
+import {useMicGate} from '@/components/call/mic-gate';
 
 export type Recording={blob:Blob;ms:number};
-export type RecorderPhase='idle'|'requesting'|'recording';
+type RecorderPhase='idle'|'requesting'|'recording';
 type Session={recorder:MediaRecorder;stream:MediaStream;chunks:Blob[];startedAt:number;endedMs:number;timer:number;raf:number;ctx:AudioContext|null;finished:Promise<Recording>|null;failure:Error|null};
 
 export const recorderSupported=()=>typeof window!=='undefined'&&Boolean(navigator.mediaDevices?.getUserMedia)&&typeof MediaRecorder!=='undefined';

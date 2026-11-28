@@ -5,7 +5,7 @@
  * - se ainda sobra outra tela aberta, a sentinela é recolocada;
  * - se a tela fecha por um toque no app, a sentinela é devolvida com `history.back()` (o popstate disso é ignorado).
  */
-export type HistoryLike = { pushState: (state: unknown, title: string) => void; back: () => void };
+type HistoryLike = { pushState: (state: unknown, title: string) => void; back: () => void };
 
 export function createBackSentinel(history: HistoryLike, schedule: (fn: () => void, ms: number) => unknown = setTimeout) {
   let pushed = false;

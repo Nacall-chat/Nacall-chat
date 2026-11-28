@@ -18,7 +18,7 @@ test('link do Windows: só https no GitHub ou no nacall.site; vazio deixa o bot�
 });
 
 test('landing: com o link configurado o botão baixa o instalador e explica o aviso do Windows; sem ele continua "em breve"',async()=>{
- const landing=await read('src/components/landing.tsx');
+ const landing=await read('src/components/shell/landing.tsx');
  assert.match(landing,/const windows=windowsDownloadUrl\(\);/);
  assert.match(landing,/\{windows\?<a className="download-ready" href=\{windows\}[^>]*aria-label="Baixar o NACALL para Windows \(versão de teste\)">/);
  assert.match(landing,/<button disabled aria-label="Download para Windows — em breve">/,'sem link continua "em breve"');

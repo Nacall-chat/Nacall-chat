@@ -70,6 +70,6 @@ test('cargos: o dono se dá e se tira um cargo; admin não se promove; hierarqui
 });
 
 test('tela: o dono vê "Atribuir cargos" na própria linha', async () => {
-  const src = await readFile(new URL('../src/components/group-settings.tsx', import.meta.url), 'utf8');
+  const src = await readFile(new URL('../src/components/social/group-settings.tsx', import.meta.url), 'utf8');
   assert.match(src, /can\('manage_roles'\)&&\(memberRank<rank\|\|\(id===me&&me===server\.owner_id\)\)&&<details>/);
 });

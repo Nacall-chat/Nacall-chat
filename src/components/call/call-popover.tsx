@@ -4,8 +4,8 @@ import { Headphones } from 'lucide-react';
 import type { Profile, Server } from '@/lib/types';
 import type { RoomPerson } from '@/lib/room-clock';
 import { callPreview, extraLabel } from '@/lib/call-preview';
-import { Avatar } from './avatar';
-import { GroupIcon } from './group-icon';
+import { Avatar } from '@/components/social/avatar';
+import { GroupIcon } from '@/components/social/group-icon';
 
 /**
  * Popover do rail: ao passar o mouse (ou focar pelo teclado) num servidor com gente em call, mostra o nome e os rostos
