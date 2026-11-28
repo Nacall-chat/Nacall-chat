@@ -8,6 +8,7 @@ import {ArrowRight,Gamepad2,Headphones,MonitorPlay,ShieldCheck,SunMoon} from 'lu
 import {Brand} from '@/components/shell/brand';
 import {ThemeSelector} from '@/components/shell/preferences';
 import {PasswordField,postJson,type ApiError} from './auth-fields';
+import {SocialLogin} from './social-login';
 import {authSchema,passwordIssue} from '@/lib/auth-schema';
 import {emailSchema,errorText,usernameHint,usernamePattern} from '@/lib/validation';
 type Credentials={access_token:string;refresh_token:string};
@@ -65,6 +66,7 @@ export function Auth({db}:{db:SupabaseClient}){
  return <main className="auth-page jacall-auth"><header className="landing-nav"><Link href="/" aria-label="Voltar para o início"><Brand/></Link><span className="landing-note"><span className="status-dot"/>Jacaré, pode chegar.</span><button className="icon-button" aria-label="Escolher tema" aria-expanded={themeOpen} onClick={()=>setThemeOpen(!themeOpen)}><SunMoon size={20}/></button></header>{themeOpen&&<div className="landing-theme"><ThemeSelector/></div>}
  <div className="auth-layout"><section className="auth-story"><span className="eyebrow"><Gamepad2 size={15}/> FEITO PRA QUEM FICA MAIS UMA.</span><h1>Jacaré,<br/>vá pra casa.<br/><em>A sua é NACALL.</em></h1><p>Sua galera, seu cantinho e o JACALL de headset. Só falta você na resenha.</p><div className="story-features"><span><Headphones/>Voz da galera</span><span><MonitorPlay/>Tela em 720/1080p</span><span><ShieldCheck/>Seu espaço</span></div><div className="mascot-hero" aria-hidden="true"><img src="/brand/jacall-sheet.webp" alt=""/><span>O JACALL JÁ CHEGOU.</span></div><div className="landing-footnote">NACALL <span>Entra na call. O resto a gente improvisa.</span></div></section>
  <section className="auth-card"><span className="eyebrow">{text.eyebrow}</span><h2>{text.title}</h2><p className="muted">{mode==='verify'&&email?<>Enviamos 6 dígitos para <strong>{email}</strong>. O código vale por poucos minutos e só funciona uma vez.</>:text.text}</p>
+ {(mode==='login'||mode==='signup')&&<SocialLogin db={db} mode={mode}/>}
  <form ref={formRef} onSubmit={submit} aria-busy={busy}>
   {mode==='login'&&<label>Usuário ou email<input autoComplete="username" required minLength={3} maxLength={254} placeholder="seu_nick ou voce@exemplo.com" value={identifier} onChange={e=>setIdentifier(e.target.value)}/></label>}
   {mode==='signup'&&<><label>Usuário<input autoComplete="username" required minLength={3} maxLength={24} pattern={usernamePattern.source.slice(1,-1)} title={usernameHint} placeholder="seu_nick" value={username} onChange={e=>setUsername(e.target.value.replace(/\s/g,''))}/><small className="field-hint">{usernameHint}</small></label>

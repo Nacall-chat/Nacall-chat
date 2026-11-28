@@ -8,6 +8,7 @@ import { Hash, Headphones, Plus, Users, Radio, LogOut, Settings, ArrowRight, Mes
 import {Landing} from './landing';
 import {MfaChallenge,TwoFactorPrompt} from '@/components/auth/mfa';
 import {EmailUpdate,needsEmailUpdate} from '@/components/auth/email-update';
+import {NickSetup,needsNick} from '@/components/auth/nick-setup';
 import {CommunityCount} from './community-count';
 import { getSupabase } from '@/lib/supabase';
 import { errorText, messageSchema, nameSchema } from '@/lib/validation';
@@ -84,6 +85,8 @@ export function App({initialScreen='landing'}:{initialScreen?:'landing'|'login'}
   if (mfaGate === 'challenge') return <MfaChallenge db={db} signOut={() => void db.auth.signOut()} />;
   // Conta do modelo antigo: não usa o app até confirmar um email válido. Contas novas nunca passam por aqui.
   if (needsEmailUpdate(session.user)) return <EmailUpdate db={db} user={session.user} signOut={() => void db.auth.signOut()} />;
+  // Entrou pelo Google pela primeira vez: escolhe o nick antes de usar o app.
+  if (needsNick(session.user)) return <NickSetup db={db} user={session.user} signOut={() => void db.auth.signOut()} />;
   return <Workspace key={session.user.id} db={db} session={session} recovery={recovery} recovered={() => setRecovery(false)} />;
 }
 
@@ -351,7 +354,7 @@ function Workspace({ db, session, recovery, recovered }: { db: SupabaseClient; s
       {inspectedProfile&&<ProfileCard presence={infoOf(inspectedProfile.id)} profile={inspectedProfile} close={()=>setInspectedProfile(null)} own={inspectedProfile.id===me} friendship={friends.find(f=>f.sender_id===inspectedProfile.id||f.receiver_id===inspectedProfile.id)} me={me} busy={busy} request={()=>requestFriend(inspectedProfile.id)} accept={acceptFriend} remove={removeFriend} message={()=>{void openDM(inspectedProfile.id);setInspectedProfile(null);}} call={callOf(inspectedProfile.id)} edit={()=>{setInspectedProfile(null);setSettingsTab('profile');setSettings(true);}}/>}
       {groupSettings&&server&&<GroupSettings key={server.id+groupTab} initialTab={groupTab} db={db} server={server} me={me} profiles={profiles} members={members} channels={channels.filter(c=>c.server_id===serverId)} close={()=>setGroupSettings(false)} reload={load}/>}
       <TwoFactorPrompt db={db} userId={me} open={() => {setSettingsTab('2fa');setSettings(true);}} />
-      {!recovery && !pendingInvite && <WhatsNew userId={me} accountCreatedAt={profile?.created_at} />}
+      {!recovery && !pendingInvite && <WhatsNew db={db} userId={me} accountCreatedAt={profile?.created_at} />}
       {pendingInvite&&<InviteCard db={db} code={pendingInvite} loggedIn joined={joined} dismiss={()=>{setPendingInvite(null);window.history.replaceState({},'', '/');}}/>}
       {(settings || recovery) && <ProfileSettings key={settingsTab} db={db} profile={profile} close={() => {setSettings(false); recovered();}} reload={load} report={setNotice} recovery={recovery} recovered={recovered} initialTab={settingsTab} />}
       {!target&&!server&&homeView==='friends'?<FriendsPanel db={db} me={me} profiles={profiles} friends={friends} activeIds={activeIds} tab={friendTab} setTab={setFriendTab} inspect={setInspectedProfile} request={requestFriend} accept={acceptFriend} remove={removeFriend} openDM={id=>void openDM(id)} busy={busy} infoOf={infoOf}/>:!target&&!server&&homeView==='store'?<StorePanel/>:!target ? <div className="dashboard">{server?<><CommunityCount compact/><section className="welcome"><span className="eyebrow"><Gamepad2 size={15}/> O LOBBY É NOSSO.</span><h1>Salve,<br /><em>{getName(me)}.</em></h1><p className="muted">O plano é ganhar. Se não rolar, a resenha tá garantida.<br />Chama sua galera e puxa uma cadeira no lobby.</p><div className="welcome-mark" aria-hidden="true"><img src="/brand/jacall-avatar.webp" width="180" height="180" alt=""/></div></section>
