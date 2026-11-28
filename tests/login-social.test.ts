@@ -10,7 +10,7 @@ test('login social: só aparecem os provedores ligados no ambiente', () => {
   assert.deepEqual(enabledProviders(undefined), []);
   assert.deepEqual(enabledProviders(''), []);
   assert.deepEqual(enabledProviders('google'), ['google']);
-  assert.deepEqual(enabledProviders(' Facebook , google ,github'), ['google', 'facebook']);
+  assert.deepEqual(enabledProviders(' Facebook , Google ,github'), ['google'], 'só o Google existe');
 });
 
 test('login social: volta para a mesma página, mantém o convite e nunca para /login', () => {
@@ -25,9 +25,10 @@ test('login social: erro do provedor vira mensagem simples; sem erro, nada', () 
   assert.match(oauthError({ search: '', hash: '#error=server_error&error_description=x' }) ?? '', /Não deu para entrar/);
 });
 
-test('login social: só quem entrou pelo Google/Facebook e ainda não escolheu o nick vê a tela do nick', () => {
+test('login social: só quem entrou pelo Google e ainda não escolheu o nick vê a tela do nick', () => {
   assert.equal(needsNick({ app_metadata: { provider: 'google' }, user_metadata: {} }), true);
-  assert.equal(needsNick({ app_metadata: { provider: 'facebook' }, user_metadata: { nick_chosen: false } }), true);
+  assert.equal(needsNick({ app_metadata: { provider: 'google' }, user_metadata: { nick_chosen: false } }), true);
+  assert.equal(needsNick({ app_metadata: { provider: 'facebook' }, user_metadata: {} }), false, 'Facebook saiu');
   assert.equal(needsNick({ app_metadata: { provider: 'google' }, user_metadata: { nick_chosen: true } }), false);
   assert.equal(needsNick({ app_metadata: { provider: 'email' }, user_metadata: {} }), false);
   assert.equal(needsNick({}), false);
@@ -43,12 +44,12 @@ test('login social: telas ligadas no app (botões no login/cadastro, nick depois
   assert.ok(app.indexOf('needsNick(session.user)') < app.indexOf('<Workspace'), 'o nick vem antes do app');
   const social = await src('src/components/auth/social-login.tsx');
   assert.match(social, /signInWithOAuth\(\{provider,options:\{redirectTo:oauthRedirect\(window\.location\)/);
-  assert.match(social, /scopes:'email'/, 'o Facebook precisa pedir o email');
+  assert.doesNotMatch(social, /facebook/i, 'sem Facebook');
   const layout = await src('src/app/layout.tsx');
   assert.ok(layout.indexOf("import '@/styles/social-login.css'") < layout.indexOf("import '@/styles/theme-fixes.css'"), 'theme-fixes continua por último');
 });
 
-test('login social: a conta do Google/Facebook nasce com nick provisório e o nome do provedor', async () => {
+test('login social: a conta do Google nasce com nick provisório e o nome do provedor', async () => {
   const db = new PGlite();
   try {
     await db.exec(`create role anon; create role authenticated; create schema auth;
