@@ -3,6 +3,16 @@
 O sino do site e do app mostra as **Novidades do NACALL** que estão no ar. Elas ficam na tabela `product_updates`
 (migration `202611280002_novidades.sql`) e expiram sozinhas: por padrão, 3 dias depois de publicadas.
 
+## Janela "Novidades" (site)
+
+A mesma novidade também abre **sozinha**, numa janela no centro da tela, para quem ainda não a viu. Não há mais slides fixos no código: a janela lê a `product_updates`, então **cada feature nova aparece aqui só de publicar a novidade** (seção "Novidade para quem usa" no PR).
+
+- **Quando abre:** ao entrar e quando a aba volta ao foco, se houver novidade no ar que a pessoa ainda não viu. Se houver várias, elas aparecem da mais antiga para a mais nova ("1 de 3"…).
+- **O que conta como visto:** fechar a janela marca como vistas todas as novidades mostradas. A lista de vistas é a mesma do sino (`avisosKey`), então a bolinha do sino some junto.
+- **Conta nova:** quem criou a conta depois da publicação de uma novidade não a recebe.
+- **No sino:** "Ver em destaque" reabre a janela na novidade escolhida.
+- **Código:** `src/components/shell/whats-new.tsx` e `src/lib/novidades.ts`. Testes em `tests/novidades.test.ts`.
+
 ## Tabela `product_updates`
 | coluna | o que é |
 |---|---|
