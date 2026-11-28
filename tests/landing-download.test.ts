@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 const read=(path:string)=>readFile(new URL(`../${path}`,import.meta.url),'utf8');
 
 test('landing: o botão do Android baixa o APK de teste e deixa claro que é uma versão de teste',async()=>{
- const landing=await read('src/components/landing.tsx');
+ const landing=await read('src/components/shell/landing.tsx');
  assert.match(landing,/<a className="download-ready" href="\/downloads\/nacall-android\.apk" download/);
  assert.match(landing,/Versão de teste/);
  assert.match(landing,/download-note/,'nota explicando o que o app já tem e o aviso de fonte desconhecida');

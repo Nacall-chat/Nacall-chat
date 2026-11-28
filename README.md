@@ -22,13 +22,13 @@ Preencha as seis variáveis de `.env.example`. Somente `NEXT_PUBLIC_SUPABASE_URL
 
 Em um Supabase novo, aplique os sete arquivos em `supabase/migrations/`, em ordem. Em uma instalação que já recebeu a primeira migration, aplique apenas as seguintes. A segunda preserva os dados existentes e cria Storage, música e recuperação; a terceira concede a leitura de perfis exclusivamente ao serviço de autenticação no servidor. Não reaplique a primeira migration.
 
-Authentication: Email ligado, **Confirm email ligado**, código OTP de 6 dígitos com validade de 10 minutos, senha mínima de 12 caracteres e **SMTP próprio** (o envio padrão do Supabase só entrega para membros do time). Cadastro, verificação por código, login por email ou usuário, recuperação, 2FA e sessões estão descritos em [docs/AUTH.md](docs/AUTH.md), junto com os templates de email em `supabase/templates/`. Configure o domínio publicado em Site URL.
+Authentication: Email ligado, **Confirm email ligado**, código OTP de 6 dígitos com validade de 10 minutos, senha mínima de 12 caracteres e **SMTP próprio** (o envio padrão do Supabase só entrega para membros do time). Cadastro, verificação por código, login por email ou usuário, recuperação, 2FA e sessões estão descritos em [docs/funcionalidades/AUTH.md](docs/funcionalidades/AUTH.md), junto com os templates de email em `supabase/templates/`. Configure o domínio publicado em Site URL.
 
 No LiveKit, crie credenciais e configure URL WSS, API key e API secret. O endpoint assina tokens somente para membros do servidor/canal autorizado.
 
 ## Recursos
 
-- Cadastro com usuário, email e senha (12+ caracteres, confirmada) e verificação do email por código; login por **email ou usuário**; recuperação de senha por código; **2FA por app autenticador** (TOTP) com códigos de recuperação; sair dos outros dispositivos ou de todos. Detalhes e a arquitetura planejada do login por QR Code em [docs/AUTH.md](docs/AUTH.md).
+- Cadastro com usuário, email e senha (12+ caracteres, confirmada) e verificação do email por código; login por **email ou usuário**; recuperação de senha por código; **2FA por app autenticador** (TOTP) com códigos de recuperação; sair dos outros dispositivos ou de todos. Detalhes e a arquitetura planejada do login por QR Code em [docs/funcionalidades/AUTH.md](docs/funcionalidades/AUTH.md).
 - Amigos, solicitações, DMs, servidores, convites com validade, canais de texto/voz e mensagens persistentes com Realtime.
 - Celular: sem menu fixo embaixo. Uma gaveta, aberta pelo botão de menu ou arrastando para a direita, mostra a coluna com Início/Amigos, todos os servidores da pessoa e o "+", ao lado da lista de canais e das DMs (como no Discord); arrastar para a esquerda fecha.
 - Perfil com nome personalizado, bio e foto; upload convertido para WebP com isolamento por usuário.
@@ -40,7 +40,7 @@ No LiveKit, crie credenciais e configure URL WSS, API key e API secret. O endpoi
 
 ## Estrutura
 
-`src/app/api/auth` cuida de cadastro, código, login e recuperação; `src/app/api/auth/mfa` e `src/app/api/auth/password` cuidam do 2FA e da troca de senha. `src/app/api/livekit/token` autoriza chamadas. `src/components` contém workspace, perfil, preferências, voz e música. `supabase/migrations` define tabelas, RLS, RPCs e Storage. `public/brand` inclui a identidade usada pelo app. `tests` cobre validação e permissões reais em PostgreSQL local.
+`src/app/api/auth` cuida de cadastro, código, login e recuperação; `src/app/api/auth/mfa` e `src/app/api/auth/password` cuidam do 2FA e da troca de senha. `src/app/api/livekit/token` autoriza chamadas. `src/components` contém workspace, perfil, preferências, voz e música; os hooks `use-*` ficam em `src/hooks` e o CSS global em `src/styles` (ordem da cascata nos imports de `src/app/layout.tsx`). `supabase/migrations` define tabelas, RLS, RPCs e Storage. `public/brand` inclui a identidade usada pelo app. `tests` cobre validação e permissões reais em PostgreSQL local. A documentação fica em `docs/`, com índice em [docs/README.md](docs/README.md).
 
 O navegador usa Supabase Auth/Postgres/Realtime. As rotas do servidor guardam os segredos e emitem sessões/tokens; LiveKit transporta mídia. Limites de tentativas e códigos de recuperação do 2FA não têm acesso direto pelo cliente. As mensagens são renderizadas como texto.
 
@@ -74,12 +74,12 @@ Não inclui diretório público, presença social completa, notificações push,
 
 A senha é recuperada por código enviado ao email da conta, que depende do SMTP configurado no Supabase. Microfone, câmera, compartilhamento de tela e áudio do sistema exigem permissão do navegador e validação manual nos dispositivos reais. Proteção contra abuso, moderação, backups, observabilidade e capacidade devem evoluir antes de abrir uma comunidade grande.
 
-Veja `docs/VERIFICATION.md` e `docs/ACCEPTANCE.md` para evidências e testes pendentes.
+Veja `docs/qualidade/VERIFICATION.md` e `docs/qualidade/ACCEPTANCE.md` para evidências e testes pendentes.
 
 
 ## Atualização de grupos e transmissão
 
-A migration `202611020004_groups.sql` adiciona perfil de grupo, ícone, cargos, atribuições e convites com limite de uso. Em produção, revise e aplique apenas essa nova migration. O arquivo `supabase/rollback_groups_permissions.sql` restaura a administração exclusiva do proprietário sem apagar grupos, mensagens ou cargos, caso seja necessário voltar ao app anterior.
+A migration `202611020004_groups.sql` adiciona perfil de grupo, ícone, cargos, atribuições e convites com limite de uso. Em produção, revise e aplique apenas essa nova migration. O arquivo `supabase/rollbacks/rollback_groups_permissions.sql` restaura a administração exclusiva do proprietário sem apagar grupos, mensagens ou cargos, caso seja necessário voltar ao app anterior.
 
 Cargos possuem cor, prioridade de 1 a 999 e quatro permissões: editar grupo, criar/renomear canais, gerenciar cargos/membros e gerenciar convites. O proprietário está sempre acima de todos; um membro só pode criar/editar/atribuir cargos inferiores ao seu, gerenciar pessoas abaixo dele e conceder permissões que já possui. As permissões se somam; @todos pode conversar e participar das calls. Permissões por canal e cargos equivalentes a toda a matriz do Discord não fazem parte desta versão.
 
@@ -99,11 +99,11 @@ O endpoint autenticado `/api/livekit/rooms` valida o acesso aos canais pelo RLS 
 
 A migration `202611020005_profile_covers.sql` adiciona capa de perfil e Storage próprio. JPG/PNG/WebP são convertidos para WebP 1200×400; GIF até 5 MB é preservado para manter animação. Apenas o dono grava/remove objetos na própria pasta. A capa aparece nas configurações e no cartão aberto pelos avatares das mensagens/lista de membros. As capas são públicas por URL, assim como fotos de perfil; não envie informação privada na imagem.
 
-A migration `202611190001_audio_e_figurinhas.sql` adiciona mensagens de áudio e figurinhas ao chat (buckets privados `chat-audio` e `stickers`, tabela `stickers`, colunas de mídia em `messages`) e o app ganhou seletor de emojis e uma janela de novidades. Detalhes, limites e segurança em [docs/CHAT-MIDIA.md](docs/CHAT-MIDIA.md).
+A migration `202611190001_audio_e_figurinhas.sql` adiciona mensagens de áudio e figurinhas ao chat (buckets privados `chat-audio` e `stickers`, tabela `stickers`, colunas de mídia em `messages`) e o app ganhou seletor de emojis e uma janela de novidades. Detalhes, limites e segurança em [docs/funcionalidades/CHAT-MIDIA.md](docs/funcionalidades/CHAT-MIDIA.md).
 
-A migration `202611190002_leitura_de_dms.sql` guarda até quando cada pessoa leu cada DM (tabela `dm_reads`, `mark_dm_read` e `unread_dms`). Com ela, as mensagens do outro lado aparecem em balões à esquerda e as suas à direita, as DMs não lidas ganham bolinha vermelha, o sino mostra mensagens e novidades do NACALL (inclusive nova versão no ar) e toca um som quando chega mensagem. Detalhes em [docs/NOTIFICACOES.md](docs/NOTIFICACOES.md).
+A migration `202611190002_leitura_de_dms.sql` guarda até quando cada pessoa leu cada DM (tabela `dm_reads`, `mark_dm_read` e `unread_dms`). Com ela, as mensagens do outro lado aparecem em balões à esquerda e as suas à direita, as DMs não lidas ganham bolinha vermelha, o sino mostra mensagens e novidades do NACALL (inclusive nova versão no ar) e toca um som quando chega mensagem. Detalhes em [docs/funcionalidades/NOTIFICACOES.md](docs/funcionalidades/NOTIFICACOES.md).
 
-A migration `202611190003_presenca.sql` adiciona o status de presença entre amigos (online, ausente, invisível/offline) e o "visto pela última vez", com cartão ao passar o mouse no amigo. Detalhes em [docs/PRESENCA.md](docs/PRESENCA.md).
+A migration `202611190003_presenca.sql` adiciona o status de presença entre amigos (online, ausente, invisível/offline) e o "visto pela última vez", com cartão ao passar o mouse no amigo. Detalhes em [docs/funcionalidades/PRESENCA.md](docs/funcionalidades/PRESENCA.md).
 
 ## Colaborar
 

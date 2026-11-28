@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
 import {authSchema,mfaSchema,passwordChangeSchema,passwordIssue} from '../src/lib/auth-schema';
-import {bucketKey,classifyMailError,emailAlreadyRegistered,generateRecoveryCodes,hasVerifiedFactor,hashRecoveryCode,jwtClaims,needsSecondFactor,normalizeRecoveryCode} from '../src/lib/auth-server';
+import {bucketKey,classifyMailError,emailAlreadyRegistered,generateRecoveryCodes,hasVerifiedFactor,hashRecoveryCode,jwtClaims,needsSecondFactor,normalizeRecoveryCode} from '../src/lib/server/auth-server';
 const base={action:'signup',username:'nick_01',displayName:'Nick',email:'nick@exemplo.com',password:'Tr0ca-Esta-Senha!',confirmPassword:'Tr0ca-Esta-Senha!'};
 test('senha exige 12+ caracteres, mistura e rejeita as óbvias; aceita frases longas',()=>{
  assert.match(passwordIssue('curta1!')!,/12/);

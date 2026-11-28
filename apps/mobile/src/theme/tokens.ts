@@ -1,5 +1,5 @@
 /**
- * Cores do NACALL, iguais às variáveis CSS do site (src/app/jacall.css + theme-fixes.css).
+ * Cores do NACALL, iguais às variáveis CSS do site (src/styles/jacall.css + theme-fixes.css).
  * Ficam num lugar só para o app e o site não divergirem; o teste de contraste confere os pares de cores.
  */
 export type ThemeTokens = {

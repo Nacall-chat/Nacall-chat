@@ -130,26 +130,26 @@ test('digitando em campo de texto, a tecla nunca dispara',()=>{
 
 // ---- ligações na interface ----
 test('a tecla escolhida é usada na call, na barra de voz, nos ajustes de perfil e nas preferências',async()=>{
- const voice=await read('src/components/voice.tsx');
+ const voice=await read('src/components/call/voice.tsx');
  assert.match(voice,/pttShouldOpen\(e,key\)/);
  assert.match(voice,/e\.code===key\.code/,'soltar a tecla escolhida fecha o microfone');
  assert.doesNotMatch(voice,/KeyV/,'sem tecla V fixa na call');
  assert.match(voice,/<PttKeyField\/>/,'campo de escolher a tecla nos ajustes da call');
  assert.match(voice,/Segure \{voice\.pushToTalkKey\.label\} na aba ativa\. Não funciona sobre campos de texto\./);
  assert.match(voice,/pushToTalkKey=\{voice\.pushToTalkKey\.label\}/);
- const bar=await read('src/components/voice-bar.tsx');
+ const bar=await read('src/components/call/voice-bar.tsx');
  assert.match(bar,/segure \$\{p\.pushToTalkKey\}/);
  assert.doesNotMatch(bar,/segure V/);
- const profile=await read('src/components/profile-settings.tsx');
+ const profile=await read('src/components/social/profile-settings.tsx');
  assert.match(profile,/<PttKeyField\/>/);
  assert.match(profile,/Segure \$\{voice\.pushToTalkKey\.label\} na aba ativa/);
- const prefs=await read('src/components/preferences.tsx');
+ const prefs=await read('src/components/shell/preferences.tsx');
  assert.match(prefs,/pushToTalkKey=parsePttKey\(raw\.pushToTalkKey\)/,'lida com validação do localStorage');
  assert.match(prefs,/localStorage\.setItem\('nacall-voice',JSON\.stringify\(voice\)\)/,'salva junto das outras preferências de voz');
 });
 
 test('o campo captura a próxima tecla, recusa as problemáticas, deixa trocar e voltar ao padrão',async()=>{
- const field=await read('src/components/ptt-key-field.tsx');
+ const field=await read('src/components/call/ptt-key-field.tsx');
  assert.match(field,/validatePttKey\(e\)/);
  assert.match(field,/window\.addEventListener\('keydown',onKey,true\)/,'captura antes dos outros atalhos');
  assert.match(field,/stopImmediatePropagation/,'a tecla capturada não dispara mais nada');

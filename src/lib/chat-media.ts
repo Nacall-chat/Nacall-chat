@@ -4,16 +4,16 @@ import type {Sticker} from './types';
 /** Limites do áudio e das figurinhas. Os mesmos valores valem no banco (constraint, trigger e buckets). */
 export const AUDIO_MAX_MS = 5 * 60 * 1000;
 export const AUDIO_MIN_MS = 700;
-export const AUDIO_MAX_BYTES = 5 * 1024 * 1024;
+const AUDIO_MAX_BYTES = 5 * 1024 * 1024;
 export const AUDIO_BITRATE = 48_000;
 export const STICKER_MAX_BYTES = 1024 * 1024;
-export const STICKER_MAX_SIDE = 1024;
+const STICKER_MAX_SIDE = 1024;
 export const STICKER_LIMIT = 200;
 export const STICKER_SOURCE_MAX_BYTES = 12 * 1024 * 1024;
 
-export type AudioExt = 'webm' | 'ogg' | 'm4a';
+type AudioExt = 'webm' | 'ogg' | 'm4a';
 export type ImageExt = Sticker['ext'];
-export type ImageKind = { mime: 'image/webp' | 'image/png' | 'image/jpeg' | 'image/gif'; ext: ImageExt };
+type ImageKind = { mime: 'image/webp' | 'image/png' | 'image/jpeg' | 'image/gif'; ext: ImageExt };
 
 const startsWith = (bytes: Uint8Array, signature: number[], offset = 0) => signature.every((value, index) => bytes[offset + index] === value);
 const ascii = (bytes: Uint8Array, text: string, offset: number) => [...text].every((char, index) => bytes[offset + index] === char.charCodeAt(0));
@@ -81,7 +81,7 @@ export function sniffAudio(bytes: Uint8Array): { mime: 'audio/webm' | 'audio/ogg
 }
 
 /** Formatos que o MediaRecorder costuma aceitar, do preferido ao menos preferido. A lista vazia vira o padrão do navegador. */
-export const audioMimeCandidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4'];
+const audioMimeCandidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4'];
 export function pickAudioMime(isSupported: (type: string) => boolean): string {
   return audioMimeCandidates.find(type => { try { return isSupported(type); } catch { return false; } }) ?? '';
 }
@@ -113,7 +113,7 @@ export function isEmojiOnly(body: string) {
 const randomPart = () => crypto.randomUUID();
 export const audioStoragePath = (userId: string, containerId: string, ext: AudioExt) => `${userId}/${containerId}/${randomPart()}.${ext}`;
 
-export type PreparedAudio = { blob: Blob; mime: string; ext: AudioExt };
+type PreparedAudio = { blob: Blob; mime: string; ext: AudioExt };
 /** Confere tamanho e formato do áudio pelo conteúdo real antes de enviar. */
 export async function prepareAudio(blob: Blob): Promise<PreparedAudio> {
   if (!blob.size) throw new Error('A gravação ficou vazia. Tente gravar de novo.');
@@ -131,7 +131,7 @@ export async function uploadAudio(db: SupabaseClient, userId: string, containerI
   return path;
 }
 
-export type PreparedSticker = { blob: Blob; kind: ImageKind };
+type PreparedSticker = { blob: Blob; kind: ImageKind };
 /** Valida uma imagem pronta para virar figurinha: formato pelos bytes, até 1 MB e até 1024×1024. */
 export async function prepareSticker(blob: Blob): Promise<PreparedSticker> {
   if (blob.size > STICKER_MAX_BYTES) throw new Error('A figurinha passou de 1 MB. Use “Criar figurinha” para reduzir.');

@@ -14,16 +14,16 @@ test('QA-006: /login tem título de aba próprio, diferente da página inicial',
 });
 
 test('QA-007: links do menu da landing com pelo menos 24px de altura',async()=>{
- const css=await read('src/app/theme-fixes.css');
+ const css=await read('src/styles/theme-fixes.css');
  assert.match(css,/\.jacall-nav>nav a\{display:inline-flex;align-items:center;min-height:24px\}/);
 });
 
 test('RSP-017: as 5 abas das configurações do grupo cabem a 320px',async()=>{
- const css=await read('src/app/theme-fixes.css');
+ const css=await read('src/styles/theme-fixes.css');
  assert.match(css,/@media\(max-width:360px\)\{\s*\.group-settings \.settings-layout>nav button\{font-size:10px;overflow-wrap:anywhere/);
 });
 
 test('RSP-019: o desafio do CAPTCHA usa o tamanho compacto no celular, para não passar da borda do cartão',async()=>{
- const captcha=await read('src/components/use-captcha.tsx');
+ const captcha=await read('src/hooks/use-captcha.tsx');
  assert.match(captcha,/appearance:'interaction-only',size:window\.matchMedia\('\(max-width:720px\)'\)\.matches\?'compact':'normal'/);
 });

@@ -7,7 +7,7 @@ import {readFile} from 'node:fs/promises';
 // O <VideoTrack> do LiveKit marca o <video> com data-lk-local-participant e data-lk-source; o card do NACALL não usa
 // o ParticipantTile, então a regra de espelho do LiveKit não vale aqui e precisa existir no nosso CSS.
 test('a prévia da própria câmera é espelhada, e só ela',async()=>{
- const css=await readFile(new URL('../src/app/jacall.css',import.meta.url),'utf8');
+ const css=await readFile(new URL('../src/styles/jacall.css',import.meta.url),'utf8');
  const rule=css.match(/([^{}]*)\{[^{}]*transform:scaleX\(-1\)[^{}]*\}/);
  assert.ok(rule,'existe uma regra com transform:scaleX(-1)');
  const selector=rule[1];

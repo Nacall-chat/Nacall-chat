@@ -1,5 +1,5 @@
-import { adminClient, allow, clientIp, serverEnv } from '@/lib/auth-server';
-import { summarizeCspReport } from '@/lib/csp-report';
+import { adminClient, allow, clientIp, serverEnv } from '@/lib/server/auth-server';
+import { summarizeCspReport } from '@/lib/server/csp-report';
 
 export const runtime = 'nodejs';
 

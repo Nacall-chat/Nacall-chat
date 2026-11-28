@@ -40,9 +40,9 @@ test('linhas largas (lista de amigos) usam o ponto do clique como âncora',()=>{
 
 test('o cartão só usa o clique recente e só no desktop; no celular segue a folha de baixo',async()=>{
  assert.ok(ANCHOR_MAX_AGE_MS<=3000);
- const card=await readFile(new URL('../src/components/profile-card.tsx',import.meta.url),'utf8');
+ const card=await readFile(new URL('../src/components/social/profile-card.tsx',import.meta.url),'utf8');
  assert.match(card,/matchMedia\('\(min-width:721px\)'\)\.matches\?recentAnchor\(\):null/);
  assert.match(card,/placeBeside\(anchor/);
- const css=await readFile(new URL('../src/app/profile-sheet.css',import.meta.url),'utf8');
+ const css=await readFile(new URL('../src/styles/profile-sheet.css',import.meta.url),'utf8');
  assert.match(css,/@media\(min-width:721px\)\{[^@]*::backdrop\{background:transparent\}/,'sem escurecer a tela no desktop');
 });

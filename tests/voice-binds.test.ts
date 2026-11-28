@@ -51,13 +51,13 @@ test('o atalho só dispara fora de campos de texto e sem repetição',()=>{
 });
 
 test('a call usa as regras: botões e barra de voz passam por toggleDeaf, a tecla do apertar para falar respeita o fone e os atalhos estão nos ajustes',async()=>{
- const voice=await read('src/components/voice.tsx');
+ const voice=await read('src/components/call/voice.tsx');
  assert.doesNotMatch(voice,/setDeaf\(!deaf\)/,'nenhum botão desliga só o fone');
  assert.match(voice,/onDeaf=\{\(\)=>toggleDeaf\(\)\}/);
  assert.match(voice,/if\(!pttShouldOpen\(e,key\)\|\|deafRef\.current\)return;/,'com o fone desligado a tecla não abre o microfone');
  assert.match(voice,/shortcutPressed\(e,voice\.muteKey\)/);assert.match(voice,/shortcutPressed\(e,voice\.deafenKey\)/);
  assert.match(voice,/<PttKeyField\/><VoiceShortcuts\/>/);
- assert.match(await read('src/components/profile-settings.tsx'),/<PttKeyField\/><VoiceShortcuts\/>/);
- const prefs=await read('src/components/preferences.tsx');
+ assert.match(await read('src/components/social/profile-settings.tsx'),/<PttKeyField\/><VoiceShortcuts\/>/);
+ const prefs=await read('src/components/shell/preferences.tsx');
  assert.match(prefs,/muteKey:null,deafenKey:null/,'sem atalho por padrão');
 });

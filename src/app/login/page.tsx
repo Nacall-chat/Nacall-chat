@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {cookies} from 'next/headers';
 import {redirect} from 'next/navigation';
-import {App} from '@/components/app';
+import {App} from '@/components/shell/app';
 // Título próprio: na aba, "Entrar" não pode ser igual ao da página inicial (o resto da metadata vem do layout).
 export const metadata: Metadata = {title: 'Entrar · NACALL'};
 export default async function Login(){

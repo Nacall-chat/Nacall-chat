@@ -29,7 +29,7 @@ test('rótulo do dia: hoje, ontem, data por extenso e ano só quando não é o a
 });
 
 test('site e app usam a mesma regra, com esqueleto de carregamento no site',async()=>{
- assert.match(await read('src/components/app.tsx'),/messageLayout\(messages\[i - 1\], m\)/);
+ assert.match(await read('src/components/shell/app.tsx'),/messageLayout\(messages\[i - 1\], m\)/);
  assert.match(await read('apps/mobile/src/features/chat/chat-screen.tsx'),/@nacall\/core\/message-groups/);
- assert.match(await read('src/components/app.tsx'),/className="msg-skeleton-list" role="status"/);
+ assert.match(await read('src/components/shell/app.tsx'),/className="msg-skeleton-list" role="status"/);
 });

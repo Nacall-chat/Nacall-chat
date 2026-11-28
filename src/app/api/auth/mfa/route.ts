@@ -1,5 +1,5 @@
 import { mfaSchema } from '@/lib/auth-schema';
-import { adminClient, allow, anonClient, generateRecoveryCodes, hashRecoveryCode, needsSecondFactor, reply, serverEnv, sessionUser } from '@/lib/auth-server';
+import { adminClient, allow, anonClient, generateRecoveryCodes, hashRecoveryCode, needsSecondFactor, reply, serverEnv, sessionUser } from '@/lib/server/auth-server';
 export const runtime = 'nodejs';
 // O TOTP é do Supabase Auth (MFA nativo). Aqui ficam só os códigos de recuperação, que o Supabase não oferece.
 export async function POST(request: Request) {

@@ -1,5 +1,5 @@
 import { passwordChangeSchema } from '@/lib/auth-schema';
-import { adminClient, allow, anonClient, needsSecondFactor, reply, serverEnv, sessionUser } from '@/lib/auth-server';
+import { adminClient, allow, anonClient, needsSecondFactor, reply, serverEnv, sessionUser } from '@/lib/server/auth-server';
 export const runtime = 'nodejs';
 // Troca de senha logado: exige a senha atual (reautenticação) e o 2FA confirmado, se a conta usa.
 export async function POST(request: Request) {

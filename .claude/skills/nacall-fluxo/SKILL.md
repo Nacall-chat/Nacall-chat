@@ -5,7 +5,7 @@ description: Fluxo de entrega do projeto Nacall-chat. Use quando for criar uma f
 
 # Fluxo de entrega NACALL
 
-Repositório: `Nacall-chat/Nacall-chat` (privado). Ambientes: **HML** (`release`, https://nacall-hml.vercel.app) e **PRD** (`main`, https://nacall.vercel.app). Detalhes da esteira em `docs/DEPLOY.md` e da infraestrutura em `docs/MIGRACAO.md`.
+Repositório: `Nacall-chat/Nacall-chat` (privado). Ambientes: **HML** (`release`, https://nacall-hml.vercel.app) e **PRD** (`main`, https://nacall.vercel.app). Detalhes da esteira em `docs/operacao/DEPLOY.md` e da infraestrutura em `docs/operacao/MIGRACAO.md`.
 
 ```
 feat/* → PR para release → CI + Preview → merge → Esteira publica em HML (ou Run workflow na release, para repetir) → teste
@@ -93,7 +93,7 @@ Aplique a migration nova no Supabase de **homologação** antes do código chega
 - **Logo depois de mesclar esse PR, abra o PR de sync `main` → `release`** (o merge commit só existe na `main`; sem o sync a `release` fica 1 ou 2 commits atrás e o próximo PR já nasce divergente). Mescle o sync com merge commit, com a confirmação da pessoa, e confira B = 0 e diff vazio.
 
 ### 8. Produção
-- Mesclar na `main` **não publica**. A produção só muda quando alguém aperta **Run workflow** na Esteira (workflow "Site · Esteira (HML e PRD)", arquivo `esteira.yml`; GitHub → Actions → Site · Esteira → branch `main`) e o job PRD roda (`docs/DEPLOY.md`). Quem aperta o botão é humano: não dispare o PRD por conta própria, só a pedido explícito da pessoa.
+- Mesclar na `main` **não publica**. A produção só muda quando alguém aperta **Run workflow** na Esteira (workflow "Site · Esteira (HML e PRD)", arquivo `esteira.yml`; GitHub → Actions → Site · Esteira → branch `main`) e o job PRD roda (`docs/operacao/DEPLOY.md`). Quem aperta o botão é humano: não dispare o PRD por conta própria, só a pedido explícito da pessoa.
 - Antes do botão, lembre quem decide: migrations de PRD aplicadas no Supabase `nacall-prd`? variáveis novas cadastradas no `nacall-prd` (somente em Production)?
 - Acompanhe (`gh run list --workflow esteira.yml`) e o deploy (`vercel ls nacall-prd --scope nacall`) até **Ready**; confira o site (landing, `/login`, rotas de API). Em caso de problema: Instant Rollback na Vercel, em Deployments.
 - Confirme de novo que `main` e `release` estão sincronizadas (B = 0 e diff vazio). Só então, depois que a produção estiver publicada e conferida, **apague a branch de trabalho** (`git push origin --delete <branch>`, `git branch -D <branch>`, `git fetch --prune`) e confirme com `git branch -a` que só restaram `main`, `release` e o que estiver em andamento.

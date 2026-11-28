@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'desktop/**'
+      - 'apps/desktop/**'
       - '.github/workflows/windows-desktop.yml'
   pull_request:
     paths:
-      - 'desktop/**'
+      - 'apps/desktop/**'
       - '.github/workflows/windows-desktop.yml'
 permissions:
   contents: read
@@ -22,10 +22,10 @@ jobs:
         with:
           node-version: '22'
       - name: Instalar dependências desktop
-        working-directory: desktop
+        working-directory: apps/desktop
         run: npm install --no-audit --no-fund
       - name: Validar segurança e sintaxe
-        working-directory: desktop
+        working-directory: apps/desktop
         run: npm run check
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
@@ -33,14 +33,14 @@ jobs:
       - name: Preparar ícone Jacall para Windows
         run: |
           python -m pip install "Pillow==11.3.0"
-          python desktop/scripts/make_icon.py
+          python apps/desktop/scripts/make_icon.py
       - name: Compilar instalador e portable
-        working-directory: desktop
+        working-directory: apps/desktop
         run: npm run dist:win
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: NACALL-Windows-x64-v0.1.0
-          path: desktop/dist/*.exe
+          path: apps/desktop/dist/*.exe
           if-no-files-found: error
           retention-days: 14
 
@@ -48,7 +48,7 @@ jobs:
     name: Publicar instalador no repositório de downloads
     # Só da main: o app abre o site de produção. Publica no repositório PÚBLICO Nacall-chat/nacall-downloads (o do código é
     # privado), de onde sai o botão "Download Windows" do site. Precisa do secret DOWNLOADS_TOKEN: um token com permissão de
-    # escrita só naquele repositório (docs/DEPLOY.md). Sem ele, só avisa e não falha.
+    # escrita só naquele repositório (docs/operacao/DEPLOY.md). Sem ele, só avisa e não falha.
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: windows-exe
     runs-on: ubuntu-latest
@@ -56,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          sparse-checkout: desktop/package.json
+          sparse-checkout: apps/desktop/package.json
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: NACALL-Windows-x64-v0.1.0
@@ -66,13 +66,13 @@ jobs:
           GH_TOKEN: ${{ secrets.DOWNLOADS_TOKEN }}
           DOWNLOADS_REPO: Nacall-chat/nacall-downloads
         run: |
-          if [ -z "$GH_TOKEN" ]; then echo "::warning::Secret DOWNLOADS_TOKEN não cadastrado: o instalador NÃO foi publicado (ver docs/DEPLOY.md)."; exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::Secret DOWNLOADS_TOKEN não cadastrado: o instalador NÃO foi publicado (ver docs/operacao/DEPLOY.md)."; exit 0; fi
           SETUP=$(ls dist/NACALL-Setup-*.exe | head -1)
           if [ -z "$SETUP" ]; then echo "::error::Instalador não encontrado no artefato."; exit 1; fi
           # Nome fixo: o link .../releases/latest/download/NACALL-Setup-x64.exe do site sempre pega a versão mais nova.
           cp "$SETUP" dist/NACALL-Setup-x64.exe
           (cd dist && sha256sum NACALL-Setup-x64.exe > NACALL-Setup-x64.exe.sha256)
-          VERSION=$(jq -r .version desktop/package.json)
+          VERSION=$(jq -r .version apps/desktop/package.json)
           TAG="desktop-v${VERSION}-${GITHUB_RUN_NUMBER}"
           {
             echo "NACALL para Windows ${VERSION} (build ${GITHUB_RUN_NUMBER}, commit ${GITHUB_SHA::7})."

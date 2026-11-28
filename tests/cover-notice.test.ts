@@ -27,6 +27,6 @@ test('GIF de verdade, WebP animado e imagens comuns não mostram aviso',()=>{
 });
 
 test('o editor da capa usa coverNotice depois de salvar',async()=>{
- const editor=await readFile(new URL('../src/components/profile-cover-editor.tsx',import.meta.url),'utf8');
+ const editor=await readFile(new URL('../src/components/social/profile-cover-editor.tsx',import.meta.url),'utf8');
  assert.match(editor,/report\(coverNotice\(file\.name,file\.type,kind\.ext,/);
 });
