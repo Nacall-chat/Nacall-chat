@@ -14,7 +14,7 @@ test('landing: o botão do Android baixa o APK de teste e deixa claro que é uma
 });
 
 test('esteira: HML e PRD baixam o APK mais recente antes do deploy, sem derrubar o deploy se faltar',async()=>{
- const esteira=await read('.github/workflows/esteira.yml');
+ const esteira=await read('.github/workflows/site.yml');
  const steps=esteira.split('Baixar o APK de teste mais recente para o site');
  assert.equal(steps.length-1,2,'um passo no job de HML e outro no de PRD');
  for(const after of steps.slice(1)){
