@@ -1,6 +1,6 @@
 import { useFocusEffect } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
-import { Copy, CornerUpLeft, Send, X } from 'lucide-react-native';
+import { Copy, CornerUpLeft, Send, Smile, X } from 'lucide-react-native';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -22,6 +22,8 @@ import { QUICK_REACTIONS, replySnippet } from '@nacall/core/message-extras';
 import { useReactions } from './use-reactions';
 import type { Message } from '@nacall/core/types';
 import { AudioBubble, MicButton, Recorder } from './audio-ui';
+import { ChatPicker, StickerImage } from './picker';
+import { insertAt } from './stickers-logic';
 import { useMessages, type ChatTarget } from './use-messages';
 
 /** Conversa (DM) ou canal de texto: balões (os seus à direita), histórico, tempo real e envio de texto. */
@@ -33,7 +35,10 @@ export function ChatScreen({ target }: { target: ChatTarget }) {
   const { infoOf } = usePresence();
   const { markRead, byDm } = useUnread();
   const sheet = useProfileSheet();
-  const { messages, loading, hasOlder, error, loadOlder, send, sendAudio } = useMessages(target);
+  const { messages, loading, hasOlder, error, loadOlder, send, sendAudio, sendSticker } = useMessages(target);
+  const [picker, setPicker] = useState(false);
+  const [stickerSending, setStickerSending] = useState(false);
+  const selection = useRef<{ start: number; end: number } | null>(null);
   const { session: call } = useCall();
   const [recording, setRecording] = useState(false);
   const [text, setText] = useState('');
@@ -96,7 +101,7 @@ export function ChatScreen({ target }: { target: ChatTarget }) {
         <View style={[styles.bubble, styles.bubbleFull, mine ? [styles.bubbleMine, { backgroundColor: mineBg, borderColor: mix(tokens.accent, tokens.surface, 0.3) }] : [styles.bubbleTheirs, { backgroundColor: tokens.surface, borderColor: tokens.line }]]}>
           {target.type === 'channel' && !mine && showHead ? <Text style={{ color: tokens.accent, fontSize: 13, fontWeight: '800', marginBottom: 1 }}>{nameOf(item.author_id)}</Text> : null}
           {item.reply_to ? <Quote original={messages.find((m) => m.id === item.reply_to)} nameOf={nameOf} background={mix(tokens.text, mine ? mineBg : tokens.surface, 0.08)} /> : null}
-          {item.kind === 'audio' && item.media_path ? <AudioBubble path={item.media_path} durationMs={item.media_duration_ms} tint={tokens.primary} /> : (
+          {item.kind === 'audio' && item.media_path ? <AudioBubble path={item.media_path} durationMs={item.media_duration_ms} tint={tokens.primary} /> : item.kind === 'sticker' && item.media_path ? <StickerImage path={item.media_path} size={140} /> : (
             <Text style={{ color: content.placeholder ? tokens.muted : tokens.text, fontSize: 15, lineHeight: 21, fontStyle: content.placeholder ? 'italic' : 'normal' }}>{content.text}</Text>
           )}
           <Text style={{ color: mix(tokens.text, mine ? mineBg : tokens.surface, 0.75), fontSize: 11, alignSelf: 'flex-end', marginTop: 3 }}>{timeLabel(item.created_at)}</Text>
@@ -165,12 +170,16 @@ export function ChatScreen({ target }: { target: ChatTarget }) {
           />
         ) : (
           <>
+        <Pressable accessibilityRole="button" accessibilityLabel="Emojis e figurinhas" hitSlop={6} onPress={() => setPicker(true)} style={[styles.send, { backgroundColor: tokens.panel }]}>
+          <Smile size={21} color={tokens.text} />
+        </Pressable>
         <TextInput
           accessibilityLabel={dm ? `Mensagem para ${nameOf(peerId as string)}` : `Mensagem em ${channel?.name ?? 'canal'}`}
           placeholder={dm ? `Conversar com ${nameOf(peerId as string)}…` : `Conversar em #${channel?.name ?? 'canal'}…`}
           placeholderTextColor={tokens.faint}
           value={text}
           onChangeText={setText}
+          onSelectionChange={(e) => { selection.current = e.nativeEvent.selection; }}
           multiline
           maxLength={4000}
           style={[styles.input, { color: tokens.text, backgroundColor: tokens.bg, borderColor: tokens.line }]}
@@ -192,6 +201,20 @@ export function ChatScreen({ target }: { target: ChatTarget }) {
           </>
         )}
       </View>
+      <ChatPicker
+        visible={picker}
+        close={() => setPicker(false)}
+        sending={stickerSending}
+        onEmoji={(emoji) => { const next = insertAt(text, selection.current, emoji); setText(next.value); selection.current = { start: next.cursor, end: next.cursor }; }}
+        onSticker={async (sticker) => {
+          if (stickerSending) return;
+          setStickerSending(true);
+          setFailure('');
+          const problem = await sendSticker(sticker.path, replyTo?.id);
+          if (problem) setFailure(problem); else { setReplyTo(null); setPicker(false); }
+          setStickerSending(false);
+        }}
+      />
       <Modal visible={!!actionsFor} transparent animationType="fade" onRequestClose={() => setActionsFor(null)}>
         <Pressable style={styles.sheetShade} accessibilityLabel="Fechar ações" onPress={() => setActionsFor(null)}>
           <Pressable style={[styles.sheet, { backgroundColor: tokens.surface, borderColor: tokens.line, paddingBottom: insets.bottom + space.md }]}>

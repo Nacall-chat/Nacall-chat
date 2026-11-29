@@ -67,7 +67,7 @@ export const sameMessages = (a: Message[], b: Message[]) => a.length === b.lengt
 /** O que mostrar no balão: texto, ou um aviso para o que o app ainda não toca (áudio e figurinha). */
 export function bubbleText(message: Pick<Message, 'kind' | 'body'>): { text: string; placeholder: boolean } {
   if (message.kind === 'audio') return { text: 'Mensagem de áudio', placeholder: true }; // a tela desenha o player no lugar
-  if (message.kind === 'sticker') return { text: 'Figurinha — o app ainda não mostra figurinhas; veja no site.', placeholder: true };
+  if (message.kind === 'sticker') return { text: 'Figurinha', placeholder: true }; // a tela desenha a figurinha no lugar
   return { text: message.body, placeholder: false };
 }
 
