@@ -26,7 +26,7 @@ test('landing: com o link configurado o botão baixa o instalador e explica o av
 });
 
 test('workflow: publica só da main, no repositório público, com nome fixo e SHA-256, e não falha sem o token',async()=>{
- const yaml=await read('.github/workflows/windows-desktop.yml');
+ const yaml=await read('.github/workflows/desktop.yml');
  const job=yaml.slice(yaml.indexOf('\n  publicar:'));
  assert.match(job,/if: github\.ref == 'refs\/heads\/main'/,'nunca publica de outra branch');
  assert.match(job,/needs: windows-exe/);

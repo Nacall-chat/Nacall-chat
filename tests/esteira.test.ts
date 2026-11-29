@@ -4,11 +4,11 @@ import {readFile} from 'node:fs/promises';
 
 const read=(path:string)=>readFile(new URL(`../${path}`,import.meta.url),'utf8');
 /** Trecho de um job do workflow (do nome do job até o próximo job de mesmo nível). */
-const job=(yaml:string,name:string)=>{const start=yaml.indexOf(`\n  ${name}:\n`);assert.ok(start>=0,`job ${name} existe`);const rest=yaml.slice(start+1);const next=rest.slice(1).search(/\n  [a-z]+:\n/);return next<0?rest:rest.slice(0,next+1);};
+const job=(yaml:string,name:string)=>{const start=yaml.indexOf(`\n  ${name}:\n`);assert.ok(start>=0,`job ${name} existe`);const rest=yaml.slice(start+1);const next=rest.slice(1).search(/\n  [a-z-]+:\n/);return next<0?rest:rest.slice(0,next+1);};
 
 // Antes, o botão "Run workflow" sempre caía no job de produção: escolhendo a branch release, o PRD recusava (vermelho) e o HML era pulado.
 test('o HML sobe por push na release e também pelo botão Run workflow na release',async()=>{
- const yaml=await read('.github/workflows/esteira.yml');
+ const yaml=await read('.github/workflows/site.yml');
  assert.match(yaml,/push:\s*\n\s*branches: \[release, main\]/);
  assert.match(yaml,/\n  workflow_dispatch:/);
  const hml=job(yaml,'homologacao');
@@ -19,10 +19,10 @@ test('o HML sobe por push na release e também pelo botão Run workflow na relea
  assert.doesNotMatch(hml,/PRD_/,'o HML nunca usa credencial de produção');
 });
 
-test('a produção só roda pelo botão e só na main; nunca sozinha nem em outra branch',async()=>{
- const yaml=await read('.github/workflows/esteira.yml');
+test('a produção sobe pelo merge na main (push) ou pelo botão na main; nunca em outra branch',async()=>{
+ const yaml=await read('.github/workflows/site.yml');
  const prd=job(yaml,'producao');
- assert.match(prd,/\n    if: github\.event_name == 'workflow_dispatch' && github\.ref == 'refs\/heads\/main'\n/);
+ assert.match(prd,/\n    if: github\.ref == 'refs\/heads\/main'\n/);
  assert.match(prd,/needs: verificar/);
  assert.match(prd,/GITHUB_REF" != "refs\/heads\/main"/,'a conferência dentro do job continua como segunda trava');
  assert.match(prd,/secrets\.PRD_VERCEL_TOKEN/);
@@ -37,7 +37,7 @@ test('a documentação diz como subir o HML à mão',async()=>{
 // Auditoria Cloudflare (run-1), CI: o site servia o APK mobile-teste-* mais novo de qualquer branch, e os secrets de
 // produção ficavam ao alcance de qualquer workflow do repositório.
 test('o APK do site só vem de um commit que já está na branch publicada (HML e PRD)',async()=>{
- const yaml=await read('.github/workflows/esteira.yml');
+ const yaml=await read('.github/workflows/site.yml');
  for(const name of ['homologacao','producao']){
   const j=job(yaml,name);
   assert.match(j,/fetch-depth: 0/,`${name}: histórico completo para conferir o commit do APK`);
@@ -47,7 +47,7 @@ test('o APK do site só vem de um commit que já está na branch publicada (HML 
 });
 
 test('o job de produção usa o ambiente "production" (para os secrets de PRD ficarem presos à main com aprovação)',async()=>{
- const prd=job(await read('.github/workflows/esteira.yml'),'producao');
+ const prd=job(await read('.github/workflows/site.yml'),'producao');
  assert.match(prd,/\n    environment: production\n/);
- assert.doesNotMatch(job(await read('.github/workflows/esteira.yml'),'homologacao'),/environment: production/,'o HML não usa o ambiente de produção');
+ assert.doesNotMatch(job(await read('.github/workflows/site.yml'),'homologacao'),/environment: production/,'o HML não usa o ambiente de produção');
 });

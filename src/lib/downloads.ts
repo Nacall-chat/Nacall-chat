@@ -1,5 +1,5 @@
 /** Instalador do NACALL para Windows. Fica num repositório público só de downloads (o repositório do código é privado), publicado
- * pelo workflow "Desktop · Build Windows" a partir da main. O link "latest" sempre aponta para a versão mais nova. */
+ * pelo workflow "Desktop" a partir da main. O link "latest" sempre aponta para a versão mais nova. */
 const DOWNLOADS_REPO = 'Nacall-chat/nacall-downloads';
 const WINDOWS_SETUP_FILE = 'NACALL-Setup-x64.exe';
 export const WINDOWS_LATEST_URL = `https://github.com/${DOWNLOADS_REPO}/releases/latest/download/${WINDOWS_SETUP_FILE}`;

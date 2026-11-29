@@ -165,7 +165,7 @@ describe('configuração do app', () => {
     expect(call).toMatch(/startCallService\(session\.name, cameraOn\)/);
     expect(call).toMatch(/return \(\) => stopCallService\(\)/);
     expect(JSON.parse(read('app.json')).expo.ios.infoPlist.UIBackgroundModes).toContain('audio');
-    expect(read('../../.github/workflows/mobile-apk.yml')).toMatch(/apps\/mobile\/modules\/\*\*/);
+    expect(read('../../.github/workflows/mobile.yml')).toMatch(/apps\/mobile\/modules\/\*\*/);
   });
 
   it('a câmera: permissão e serviço em primeiro plano do tipo câmera no Android, texto de uso no iPhone', () => {

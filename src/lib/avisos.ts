@@ -50,7 +50,7 @@ export const withRead = (read: string[], ids: string[]) => [...new Set([...read,
 
 /**
  * Acompanha a versão publicada em /api/version. A primeira resposta vira a versão desta aba; se uma resposta seguinte for diferente, saiu uma versão nova.
- * Não depende de variável de build: a Esteira publica com a CLI da Vercel, que não leva o hash do commit para dentro do app.
+ * Não depende de variável de build: o workflow Site publica com a CLI da Vercel, que não leva o hash do commit para dentro do app.
  * Resposta vazia (desenvolvimento, sem versão) nunca avisa.
  */
 export function trackVersion(baseline: string, latest: string): { baseline: string; update: boolean } {

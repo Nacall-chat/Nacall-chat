@@ -1,20 +1,24 @@
-name: Desktop · Build Windows
+name: Desktop
+# App do Windows (apps/desktop):
+# - PR que mexe no desktop: verifica (sintaxe e testes de segurança) e compila o .exe como artefato.
+# - Push na release: verifica e compila (artefato para testar; o app abre o site de produção, não há HML do desktop).
+# - Push na main: verifica, compila e publica o instalador no repositório de downloads (botão "Download Windows" do site).
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [release, main]
     paths:
       - 'apps/desktop/**'
-      - '.github/workflows/windows-desktop.yml'
+      - '.github/workflows/desktop.yml'
   pull_request:
     paths:
       - 'apps/desktop/**'
-      - '.github/workflows/windows-desktop.yml'
+      - '.github/workflows/desktop.yml'
 permissions:
   contents: read
 jobs:
   windows-exe:
-    name: Compilar .exe (Windows x64)
+    name: Verificar e compilar .exe (Windows x64)
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -24,7 +28,7 @@ jobs:
       - name: Instalar dependências desktop
         working-directory: apps/desktop
         run: npm install --no-audit --no-fund
-      - name: Validar segurança e sintaxe
+      - name: Verificar (sintaxe e testes de segurança)
         working-directory: apps/desktop
         run: npm run check
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
