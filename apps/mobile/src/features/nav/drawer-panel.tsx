@@ -21,7 +21,8 @@ import { useTheme } from '@/theme/theme';
 import { radius, space } from '@/theme/tokens';
 import { badgeText } from '@nacall/core/unread';
 import { serverMenuItems } from '@nacall/core/server-menu';
-import type { Server } from '@nacall/core/types';
+import { groupAccess } from '@nacall/core/group-rules';
+import type { MemberRole, Server, ServerRole } from '@nacall/core/types';
 import { errorText } from '@nacall/core/validation';
 import { shownFlags } from '@nacall/core/room-people';
 import { durationLabel } from '@nacall/core/room-clock';
@@ -30,6 +31,9 @@ const RAIL = 66;
 type Nav = { closeDrawer: () => void };
 
 /** Conteúdo da gaveta: coluna dos servidores (Início + os seus) e, ao lado, canais/salas ou amigos e mensagens diretas. */
+/** Itens do menu do grupo que abrem as configurações, e em qual aba. */
+const SETTINGS_TAB: Record<string, string> = { invite: 'invites', settings: 'profile', 'create-channel': 'channels', roles: 'roles' };
+
 export function DrawerPanel({ navigation }: { navigation: Nav }) {
   const { tokens } = useTheme();
   const insets = useSafeAreaInsets();
@@ -48,10 +52,17 @@ export function DrawerPanel({ navigation }: { navigation: Nav }) {
     navigation.closeDrawer();
   };
   const pending = pendingIncoming(friends, me);
-  // Menu do grupo (o mesmo do site, sem as telas de configuração, que ainda são só do site): copiar o ID e sair do grupo.
-  const openServerMenu = (target: Server) => {
-    const items = serverMenuItems(target, me, () => false, { manage: false });
+  // Menu do grupo (o mesmo do site): convidar, configurações, criar canal e cargos (conforme as permissões), copiar o ID e sair.
+  const openServerMenu = async (target: Server) => {
+    const [r, a] = await Promise.all([
+      supabase!.from('server_roles').select('*').eq('server_id', target.id),
+      supabase!.from('member_roles').select('*').eq('server_id', target.id),
+    ]);
+    const { can } = groupAccess(target, me, (r.data ?? []) as ServerRole[], (a.data ?? []) as MemberRole[]);
+    const items = serverMenuItems(target, me, can);
     const run = async (id: string) => {
+      const tab = SETTINGS_TAB[id];
+      if (tab) { go({ pathname: '/servers/[id]/settings', params: { id: target.id, tab } }); return; }
       if (id === 'copy-id') { await Clipboard.setStringAsync(target.id); Alert.alert('ID do grupo copiado.'); return; }
       if (!(await confirmAction(`Sair de ${target.name}?`, 'Para voltar, você vai precisar de um convite novo.', 'Sair'))) return;
       const { error } = await supabase!.rpc('leave_server', { s: target.id });
@@ -93,7 +104,7 @@ export function DrawerPanel({ navigation }: { navigation: Nav }) {
             {server ? (
               <>
                 <Label>COMUNIDADE</Label>
-                <Pressable accessibilityRole="button" accessibilityLabel={`Menu do grupo ${server.name}`} onPress={() => openServerMenu(server)} style={({ pressed }) => [styles.serverHead, { backgroundColor: pressed ? tokens.panel : 'transparent' }]}>
+                <Pressable accessibilityRole="button" accessibilityLabel={`Menu do grupo ${server.name}`} onPress={() => void openServerMenu(server)} style={({ pressed }) => [styles.serverHead, { backgroundColor: pressed ? tokens.panel : 'transparent' }]}>
                   <Text numberOfLines={1} style={{ flex: 1, color: tokens.text, fontSize: 20, fontWeight: '800' }}>{server.name}</Text>
                   <ChevronDown size={18} color={tokens.muted} />
                 </Pressable>
