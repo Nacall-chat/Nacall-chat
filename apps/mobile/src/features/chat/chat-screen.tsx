@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/avatar';
 import { Header } from '@/components/header';
 import { Notice } from '@/components/ui';
+import { useCall } from '@/features/call/call';
 import { useProfileSheet } from '@/features/profile/profile-sheet';
 import { useKeyboardVisible } from '@/lib/use-keyboard';
 import { bubbleText, peerOf, timeLabel } from '@/features/social/logic';
@@ -20,6 +21,7 @@ import { dayLabel, messageLayout } from '@nacall/core/message-groups';
 import { QUICK_REACTIONS, replySnippet } from '@nacall/core/message-extras';
 import { useReactions } from './use-reactions';
 import type { Message } from '@nacall/core/types';
+import { AudioBubble, MicButton, Recorder } from './audio-ui';
 import { useMessages, type ChatTarget } from './use-messages';
 
 /** Conversa (DM) ou canal de texto: balões (os seus à direita), histórico, tempo real e envio de texto. */
@@ -31,7 +33,9 @@ export function ChatScreen({ target }: { target: ChatTarget }) {
   const { infoOf } = usePresence();
   const { markRead, byDm } = useUnread();
   const sheet = useProfileSheet();
-  const { messages, loading, hasOlder, error, loadOlder, send } = useMessages(target);
+  const { messages, loading, hasOlder, error, loadOlder, send, sendAudio } = useMessages(target);
+  const { session: call } = useCall();
+  const [recording, setRecording] = useState(false);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
   const sendLock = useRef(false); // dois toques no mesmo instante enviariam duas vezes (o estado só atualiza na próxima renderização)
@@ -92,7 +96,9 @@ export function ChatScreen({ target }: { target: ChatTarget }) {
         <View style={[styles.bubble, styles.bubbleFull, mine ? [styles.bubbleMine, { backgroundColor: mineBg, borderColor: mix(tokens.accent, tokens.surface, 0.3) }] : [styles.bubbleTheirs, { backgroundColor: tokens.surface, borderColor: tokens.line }]]}>
           {target.type === 'channel' && !mine && showHead ? <Text style={{ color: tokens.accent, fontSize: 13, fontWeight: '800', marginBottom: 1 }}>{nameOf(item.author_id)}</Text> : null}
           {item.reply_to ? <Quote original={messages.find((m) => m.id === item.reply_to)} nameOf={nameOf} background={mix(tokens.text, mine ? mineBg : tokens.surface, 0.08)} /> : null}
-          <Text style={{ color: content.placeholder ? tokens.muted : tokens.text, fontSize: 15, lineHeight: 21, fontStyle: content.placeholder ? 'italic' : 'normal' }}>{content.text}</Text>
+          {item.kind === 'audio' && item.media_path ? <AudioBubble path={item.media_path} durationMs={item.media_duration_ms} tint={tokens.primary} /> : (
+            <Text style={{ color: content.placeholder ? tokens.muted : tokens.text, fontSize: 15, lineHeight: 21, fontStyle: content.placeholder ? 'italic' : 'normal' }}>{content.text}</Text>
+          )}
           <Text style={{ color: mix(tokens.text, mine ? mineBg : tokens.surface, 0.75), fontSize: 11, alignSelf: 'flex-end', marginTop: 3 }}>{timeLabel(item.created_at)}</Text>
         </View>
         {reactions.byMessage[item.id]?.length ? (
@@ -146,6 +152,19 @@ export function ChatScreen({ target }: { target: ChatTarget }) {
         </View>
       ) : null}
       <View style={[styles.composer, { backgroundColor: tokens.surface, borderTopColor: tokens.line, paddingBottom: (keyboard ? 0 : insets.bottom) + space.sm }]}>
+        {recording ? (
+          <Recorder
+            onError={setFailure}
+            onCancel={() => setRecording(false)}
+            onSend={async (uri, ms) => {
+              setFailure('');
+              const problem = await sendAudio(me, uri, ms, replyTo?.id);
+              if (problem) setFailure(problem); else setReplyTo(null);
+              setRecording(false);
+            }}
+          />
+        ) : (
+          <>
         <TextInput
           accessibilityLabel={dm ? `Mensagem para ${nameOf(peerId as string)}` : `Mensagem em ${channel?.name ?? 'canal'}`}
           placeholder={dm ? `Conversar com ${nameOf(peerId as string)}…` : `Conversar em #${channel?.name ?? 'canal'}…`}
@@ -156,15 +175,22 @@ export function ChatScreen({ target }: { target: ChatTarget }) {
           maxLength={4000}
           style={[styles.input, { color: tokens.text, backgroundColor: tokens.bg, borderColor: tokens.line }]}
         />
+        {text.trim() ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Enviar mensagem"
-          disabled={sending || !text.trim()}
+          disabled={sending}
           onPress={() => void submit()}
-          style={[styles.send, { backgroundColor: tokens.primary, opacity: sending || !text.trim() ? 0.45 : 1 }]}
+          style={[styles.send, { backgroundColor: tokens.primary, opacity: sending ? 0.45 : 1 }]}
         >
           <Send size={20} color={tokens.onPrimary} />
         </Pressable>
+        ) : (
+          // Na call o microfone está com a sala; gravar ao mesmo tempo atrapalharia o áudio da call.
+          <MicButton disabled={Boolean(call)} reason={call ? 'Saia da call para gravar um áudio.' : undefined} onPress={() => { setFailure(''); setRecording(true); }} />
+        )}
+          </>
+        )}
       </View>
       <Modal visible={!!actionsFor} transparent animationType="fade" onRequestClose={() => setActionsFor(null)}>
         <Pressable style={styles.sheetShade} accessibilityLabel="Fechar ações" onPress={() => setActionsFor(null)}>

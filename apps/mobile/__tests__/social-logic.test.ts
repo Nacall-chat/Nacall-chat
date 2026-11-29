@@ -89,7 +89,7 @@ describe('conversas', () => {
     expect(sameMessages(list, [msg('1'), msg('2', 'editada')])).toBe(false);
   });
 
-  test('áudio e figurinha viram aviso (o app ainda não toca), texto fica como está', () => {
+  test('figurinha vira aviso, áudio tem player próprio (o texto é só o rótulo), texto fica como está', () => {
     expect(bubbleText(msg('1', 'oi'))).toEqual({ text: 'oi', placeholder: false });
     expect(bubbleText(msg('2', '', 'audio')).placeholder).toBe(true);
     expect(bubbleText(msg('3', '', 'sticker')).placeholder).toBe(true);

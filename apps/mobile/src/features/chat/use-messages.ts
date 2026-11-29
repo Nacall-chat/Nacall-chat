@@ -6,6 +6,7 @@ import type { Message } from '@nacall/core/types';
 import { errorText, messageSchema } from '@nacall/core/validation';
 import { appendMessage, sameMessages } from '@/features/social/logic';
 import { friendlyError } from '@/lib/errors';
+import { uploadRecording } from './audio';
 
 export type ChatTarget = { type: 'dm' | 'channel'; id: string };
 const PAGE = 50;
@@ -13,7 +14,7 @@ const PAGE = 50;
 /**
  * Mensagens de uma conversa ou canal (como o efeito de mensagens do app.tsx do site): carrega as últimas 50,
  * acompanha em tempo real, reconcilia a cada 15 s (apagar mensagem não chega filtrado pelo Realtime) e envia texto.
- * Áudio e figurinha usam a mesma tabela `messages` e aparecem como aviso até terem tela própria.
+ * Áudio usa a mesma tabela `messages` (kind 'audio') e o bucket privado `chat-audio`, como no site.
  */
 export function useMessages(target: ChatTarget) {
   const db = supabase as SupabaseClient;
@@ -72,5 +73,20 @@ export function useMessages(target: ChatTarget) {
     }
   }, [db, field, target.id]);
 
-  return { messages, loading, hasOlder, error, loadOlder, send };
+  /** Envia uma gravação (arquivo local .m4a). Devolve uma mensagem de erro em português, ou null se enviou. */
+  const sendAudio = useCallback(async (me: string, uri: string, ms: number, replyTo?: string): Promise<string | null> => {
+    let path = '';
+    try {
+      path = await uploadRecording(db, me, target.id, uri, ms);
+      const { data, error: failure } = await db.from('messages').insert({ kind: 'audio', body: '', media_path: path, media_duration_ms: Math.max(500, Math.round(ms)), ...(replyTo ? { reply_to: replyTo } : {}), [field]: target.id }).select().single();
+      if (failure) throw failure;
+      setMessages((prev) => appendMessage(prev, data as Message));
+      return null;
+    } catch (e) {
+      if (path) void db.storage.from('chat-audio').remove([path]);
+      return friendlyError(errorText(e));
+    }
+  }, [db, field, target.id]);
+
+  return { messages, loading, hasOlder, error, loadOlder, send, sendAudio };
 }
