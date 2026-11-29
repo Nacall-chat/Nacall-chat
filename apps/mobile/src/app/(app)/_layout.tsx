@@ -67,6 +67,7 @@ function Navigation() {
       <Drawer.Screen name="settings/profile" />
       <Drawer.Screen name="settings/security" />
       <Drawer.Screen name="servers/new" />
+      <Drawer.Screen name="servers/[id]/settings" />
       <Drawer.Screen name="call" />
     </Drawer>
     </View>
