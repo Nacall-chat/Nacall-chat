@@ -88,5 +88,17 @@ export function useMessages(target: ChatTarget) {
     }
   }, [db, field, target.id]);
 
-  return { messages, loading, hasOlder, error, loadOlder, send, sendAudio };
+  /** Envia uma figurinha da coleção (o arquivo já está no bucket `stickers`). */
+  const sendSticker = useCallback(async (path: string, replyTo?: string): Promise<string | null> => {
+    try {
+      const { data, error: failure } = await db.from('messages').insert({ kind: 'sticker', body: '', media_path: path, ...(replyTo ? { reply_to: replyTo } : {}), [field]: target.id }).select().single();
+      if (failure) throw failure;
+      setMessages((prev) => appendMessage(prev, data as Message));
+      return null;
+    } catch (e) {
+      return friendlyError(errorText(e));
+    }
+  }, [db, field, target.id]);
+
+  return { messages, loading, hasOlder, error, loadOlder, send, sendAudio, sendSticker };
 }
