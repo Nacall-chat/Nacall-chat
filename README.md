@@ -64,7 +64,7 @@ O segundo comando cria contas QA temporárias e apaga os dados no final. `--keep
 
 ## Publicar na Vercel / GitHub
 
-Importe o conteúdo desta pasta como projeto Next.js; Node 24, instalação `pnpm install --frozen-lockfile`, build `pnpm build`. Configure as seis variáveis em Production antes do build. Alterar variáveis públicas exige republicação. O ZIP não contém credenciais, dependências ou dados de teste. O workflow em `.github/workflows/ci.yml` executa tipos, testes e build quando enviado ao GitHub. Nenhum repositório remoto é criado automaticamente.
+Importe o conteúdo desta pasta como projeto Next.js; Node 24, instalação `pnpm install --frozen-lockfile`, build `pnpm build`. Configure as seis variáveis em Production antes do build. Alterar variáveis públicas exige republicação. O ZIP não contém credenciais, dependências ou dados de teste. O workflow `.github/workflows/site.yml` executa tipos, testes e build quando enviado ao GitHub. Nenhum repositório remoto é criado automaticamente.
 
 O domínio principal é `nacall.vercel.app`; a marca exibida é NACALL. Para usar domínio próprio, adicione-o na Vercel e atualize as URLs do Supabase.
 

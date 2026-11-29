@@ -35,9 +35,10 @@ A mesma novidade também abre **sozinha**, numa janela no centro da tela, para q
    ```
    Escreva para quem usa o NACALL: o que a pessoa vê e faz, sem termos técnicos (o script recusa palavras como
    "PR", "deploy", "API", "migration", "fix"). Sem a seção, nada é publicado.
-2. **HML:** ao mesclar o PR na `release`, o workflow **Novidades do sino** publica sozinho no Supabase de homologação.
-3. **PRD:** depois que a produção estiver no ar, rode à mão: Actions > Novidades do sino > Run workflow, branch `main`,
-   ambiente `prd`, número do PR. Usa o ambiente `production` (aprovação humana, como a Esteira).
+2. **HML:** ao mesclar o PR na `release`, o workflow **Site** publica o HML e, em seguida, a novidade no Supabase de homologação.
+3. **PRD:** ao mesclar o PR `release` → `main`, o **Site** publica o PRD e, em seguida, as novidades de todos os PRs que entraram.
+   Para (re)publicar à mão: Actions > Site > Run workflow, branch `release` (HML) ou `main` (PRD), campo "novidades" com o
+   número do PR. A novidade nunca deixa o run vermelho: o site já foi publicado.
 
 Para testar sem gravar nada: `node scripts/novidade.mjs --pr 142 --dry-run` (precisa do `gh` logado).
 

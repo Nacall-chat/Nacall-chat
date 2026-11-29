@@ -49,8 +49,8 @@ test('workflows: actions fixadas por commit (SHA) e o APK só é publicado da re
   assert.doesNotMatch(yaml,/uses: actions\/[a-z-]+@v\d/,`${f}: nenhuma action por tag móvel`);
   for(const m of yaml.matchAll(/uses: (actions\/[a-z-]+)@([^\s#]+)/g))assert.match(m[2],/^[0-9a-f]{40}$/,`${f}: ${m[1]} fixada por SHA`);
  }
- const apk=await read('.github/workflows/mobile-apk.yml');
- assert.match(apk,/if: github\.event_name == 'workflow_dispatch' && \(github\.ref == 'refs\/heads\/release' \|\| github\.ref == 'refs\/heads\/main'\)/);
+ const apk=await read('.github/workflows/mobile.yml');
+ assert.match(apk,/if: github\.event_name != 'pull_request' && \(github\.ref == 'refs\/heads\/release' \|\| github\.ref == 'refs\/heads\/main'\)/);
 });
 
 test('login: entrar com email ou com nick soma no mesmo limite da conta',async()=>{

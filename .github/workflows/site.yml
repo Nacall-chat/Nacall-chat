@@ -1,19 +1,49 @@
-name: Site · Esteira (HML e PRD)
+name: Site
+# Um workflow só para o site (docs/operacao/DEPLOY.md):
+# - PR: Verificar (typecheck, testes e build). Nada é publicado.
+# - Push na release (PR mesclado): Verificar → HML → novidade do PR no sino de HML.
+# - Push na main (PR release → main mesclado): Verificar → PRD → novidades que entraram, no sino de PRD.
+# - Run workflow: na release republica o HML; na main republica o PRD. Opcional: números de PR para (re)publicar a novidade.
 on:
+  pull_request:
+    paths-ignore:
+      - 'apps/mobile/**'
+      - 'apps/desktop/**'
   push:
     branches: [release, main]
   workflow_dispatch:
+    inputs:
+      novidades:
+        description: 'Opcional: PR(s) cuja novidade vai para o sino (ex.: 142 ou 142,143)'
+        required: false
+      dias:
+        description: 'Quantos dias a novidade fica no sino (1 a 30)'
+        default: '3'
 concurrency:
-  group: esteira-${{ github.ref_name }}
-  cancel-in-progress: false
+  group: site-${{ github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
+  pull-requests: read
 jobs:
   verificar:
-    uses: ./.github/workflows/ci.yml
+    name: Verificar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: npm install --global corepack
+      - run: corepack enable
+      - run: corepack prepare pnpm@11.25.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
   homologacao:
     name: HML
-    # Sobe sozinho a cada push na release e também pelo botão: Actions > Site · Esteira (HML e PRD) > Run workflow, escolhendo a branch release.
+    # Sobe sozinho a cada push na release e também pelo botão Run workflow com a branch release. Em PR o ref é refs/pull/..., então não roda.
     if: github.ref == 'refs/heads/release'
     needs: verificar
     runs-on: ubuntu-latest
@@ -60,14 +90,13 @@ jobs:
       - run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
   producao:
     name: PRD
-    # Manual: Actions > Site · Esteira (HML e PRD) > Run workflow, escolhendo a branch main. Nunca roda sozinho (aprovação da produção é humana).
-    # Em qualquer outra branch o job nem começa (antes ele rodava e falhava na conferência abaixo, que continua valendo como segunda trava).
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    # Sobe quando o PR release → main é mesclado (push na main) e também pelo botão Run workflow com a branch main.
+    # Em qualquer outra branch o job nem começa; a conferência abaixo continua como segunda trava.
+    if: github.ref == 'refs/heads/main'
     needs: verificar
     runs-on: ubuntu-latest
     # Auditoria (token de PRD): o ambiente "production" permite guardar os PRD_VERCEL_* como secrets do ambiente, liberados só
-    # para a branch main e com aprovação obrigatória (configuração no GitHub, ver docs/operacao/DEPLOY.md). Sem isso, qualquer workflow
-    # de qualquer branch deste repositório consegue ler os secrets de produção.
+    # para a branch main (configuração no GitHub, ver docs/operacao/DEPLOY.md).
     environment: production
     env:
       VERCEL_TOKEN: ${{ secrets.PRD_VERCEL_TOKEN }}
@@ -110,3 +139,75 @@ jobs:
       - run: npm install --global vercel@64.3.1
       # O build roda na Vercel, que lê as variáveis de produção (inclusive as sensitive).
       - run: vercel deploy --prod --token="$VERCEL_TOKEN"
+  novidades-hml:
+    name: Novidade no sino (HML)
+    # Depois do HML no ar: publica a novidade do PR mesclado (seção "Novidade para quem usa"; docs/funcionalidades/NOVIDADES.md).
+    # Nunca deixa o run vermelho: o site já foi publicado.
+    needs: homologacao
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SUPABASE_URL: ${{ secrets.HML_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.HML_SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Descobrir o PR
+        id: pr
+        env:
+          INPUT_PR: ${{ inputs.novidades }}
+        run: |
+          if [ -n "$INPUT_PR" ]; then PR="$INPUT_PR"; else
+            PR=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" -q '[.[] | select(.merged_at != null and .base.ref == "release")][0].number // empty')
+          fi
+          if ! printf '%s' "$PR" | grep -Eq '^[0-9]+(,[0-9]+)*$'; then echo "Nenhum PR mesclado neste push: nada a publicar."; PR=""; fi
+          echo "numero=$PR" >> "$GITHUB_OUTPUT"
+      - name: Publicar a novidade (HML)
+        if: steps.pr.outputs.numero != ''
+        env:
+          PR: ${{ steps.pr.outputs.numero }}
+          DIAS: ${{ inputs.dias || '3' }}
+        run: node scripts/novidade.mjs --pr "$PR" --dias "$DIAS"
+  novidades-prd:
+    name: Novidade no sino (PRD)
+    # Depois do PRD no ar: publica as novidades dos PRs que entraram na main neste push (ou os informados no Run workflow).
+    needs: producao
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SUPABASE_URL: ${{ secrets.PRD_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.PRD_SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # para listar os commits que entraram neste push
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Descobrir os PRs
+        id: pr
+        env:
+          INPUT_PR: ${{ inputs.novidades }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          PR=""
+          if [ -n "$INPUT_PR" ]; then PR="$INPUT_PR"
+          elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ -n "$BEFORE" ] && ! printf '%s' "$BEFORE" | grep -Eq '^0+$'; then
+            # Os PRs mesclados na release cujos commits chegaram à main agora (PR sem a seção é ignorado pelo script).
+            PR=$(for c in $(git rev-list "$BEFORE..$GITHUB_SHA"); do
+              gh api "repos/$GITHUB_REPOSITORY/commits/$c/pulls" -q '.[] | select(.merged_at != null and .base.ref == "release") | .number'
+            done | sort -un | paste -sd, -)
+          fi
+          if ! printf '%s' "$PR" | grep -Eq '^[0-9]+(,[0-9]+)*$'; then echo "Nenhum PR com novidade neste push: nada a publicar."; PR=""; fi
+          echo "numero=$PR" >> "$GITHUB_OUTPUT"
+      - name: Publicar as novidades (PRD)
+        if: steps.pr.outputs.numero != ''
+        env:
+          PR: ${{ steps.pr.outputs.numero }}
+          DIAS: ${{ inputs.dias || '3' }}
+        run: node scripts/novidade.mjs --pr "$PR" --dias "$DIAS"

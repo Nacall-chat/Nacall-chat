@@ -8,8 +8,8 @@ description: Fluxo de entrega do projeto Nacall-chat. Use quando for criar uma f
 Repositório: `Nacall-chat/Nacall-chat` (privado). Ambientes: **HML** (`release`, https://nacall-hml.vercel.app) e **PRD** (`main`, https://nacall.vercel.app). Detalhes da esteira em `docs/operacao/DEPLOY.md` e da infraestrutura em `docs/operacao/MIGRACAO.md`.
 
 ```
-feat/* → PR para release → CI + Preview → merge → Esteira publica em HML (ou Run workflow na release, para repetir) → teste
-PR release → main (merge commit) → revisão → merge (nada é publicado) → Actions > Site · Esteira (HML e PRD) > Run workflow (main) → PRD
+feat/* → PR para release → Site: Verificar + Preview → merge → Site publica em HML (ou Run workflow na release, para repetir) → teste
+PR release → main (merge commit) → revisão → merge → Site: Verificar → PRD (sozinho)
 ```
 
 ## Regras que valem sempre
@@ -80,7 +80,7 @@ Aplique a migration nova no Supabase de **homologação** antes do código chega
 
 ### 6. Merge em `release` e teste em HML
 - Com a CI verde e a confirmação da pessoa, mescle (`gh pr merge <n> --squash`) **sem apagar a branch**.
-- Acompanhe a Esteira (`gh run list --branch release`): precisa terminar com **Verificar** e **HML** em sucesso.
+- Acompanhe o workflow Site (`gh run list --workflow site.yml --branch release`): precisa terminar com **Verificar** e **HML** em sucesso.
 - Teste a funcionalidade em https://nacall-hml.vercel.app de verdade (contas de QA criadas por você: cadastro, login e o fluxo alterado). Registre o que passou e o que ficou sem teste (mídia entre dispositivos, uploads, tempo real).
 - Apague os dados de QA que criou e confirme que o banco voltou ao estado anterior, sem tocar em contas de outras pessoas.
 - Se algo falhar em HML: corrija na mesma branch e abra novo PR para `release`. Não avance.
@@ -89,17 +89,18 @@ Aplique a migration nova no Supabase de **homologação** antes do código chega
 - Só depois de HML aprovado. Antes, confira a sincronia (seção acima): se `main` tiver commits que a `release` não tem (B > 0), traga-os para a `release` primeiro, por PR de sync, e rode o teste de conflito (`git merge-tree`).
 - `gh pr create --base main --head release`, listando: o que entra, o que foi testado em HML, **migrations a aplicar em PRD antes do deploy** e qualquer variável de ambiente nova que precise ser cadastrada no `nacall-prd`.
 - O PR deve ser mesclado com **"Create a merge commit"**, nunca squash (squash faz `release` e `main` divergirem e gera conflitos).
-- **Não mescle sem a confirmação explícita da pessoa.**
+- **Não mescle sem a confirmação explícita da pessoa: mesclar na `main` publica em produção.**
 - **Logo depois de mesclar esse PR, abra o PR de sync `main` → `release`** (o merge commit só existe na `main`; sem o sync a `release` fica 1 ou 2 commits atrás e o próximo PR já nasce divergente). Mescle o sync com merge commit, com a confirmação da pessoa, e confira B = 0 e diff vazio.
 
 ### 8. Produção
-- Mesclar na `main` **não publica**. A produção só muda quando alguém aperta **Run workflow** na Esteira (workflow "Site · Esteira (HML e PRD)", arquivo `esteira.yml`; GitHub → Actions → Site · Esteira → branch `main`) e o job PRD roda (`docs/operacao/DEPLOY.md`). Quem aperta o botão é humano: não dispare o PRD por conta própria, só a pedido explícito da pessoa.
-- Antes do botão, lembre quem decide: migrations de PRD aplicadas no Supabase `nacall-prd`? variáveis novas cadastradas no `nacall-prd` (somente em Production)?
-- Acompanhe (`gh run list --workflow esteira.yml`) e o deploy (`vercel ls nacall-prd --scope nacall`) até **Ready**; confira o site (landing, `/login`, rotas de API). Em caso de problema: Instant Rollback na Vercel, em Deployments.
+- Mesclar o PR `release` → `main` **publica em produção**: o workflow **Site** (`site.yml`) verifica e, passando, roda o job PRD e publica as novidades no sino de PRD (`docs/operacao/DEPLOY.md`). Por isso o merge só acontece com a confirmação explícita da pessoa.
+- Antes do merge, lembre quem decide: migrations de PRD aplicadas no Supabase `nacall-prd`? variáveis novas cadastradas no `nacall-prd` (somente em Production)?
+- Republicar sem mudar código (ex.: variável `NEXT_PUBLIC_*` nova): Actions → Site → Run workflow na `main`, só a pedido explícito da pessoa.
+- Acompanhe (`gh run list --workflow site.yml --branch main`) e o deploy (`vercel ls nacall-prd --scope nacall`) até **Ready**; confira o site (landing, `/login`, rotas de API). Em caso de problema: Instant Rollback na Vercel, em Deployments.
 - Confirme de novo que `main` e `release` estão sincronizadas (B = 0 e diff vazio). Só então, depois que a produção estiver publicada e conferida, **apague a branch de trabalho** (`git push origin --delete <branch>`, `git branch -D <branch>`, `git fetch --prune`) e confirme com `git branch -a` que só restaram `main`, `release` e o que estiver em andamento.
 
 ## Hotfix urgente
 Mesmo caminho, com `hotfix/<assunto>` a partir da `release`: PR para `release`, HML, depois PR para `main`. Não pule a homologação.
 
 ## Relatório final (sempre)
-Termine com: PRs abertos/mesclados (links), resultado de CI e Esteira, o que foi testado e o que **não** foi, migrations pendentes para PRD, ações que dependem de humanos, branches ainda abertas e **a sincronia `main` ↔ `release`** (resultado de `git rev-list --left-right --count origin/release...origin/main` e do `git diff --stat`; se B > 0 ou o diff tiver arquivos, diga o que falta para sincronizar).
+Termine com: PRs abertos/mesclados (links), resultado dos workflows (Site, Mobile, Desktop), o que foi testado e o que **não** foi, migrations pendentes para PRD, ações que dependem de humanos, branches ainda abertas e **a sincronia `main` ↔ `release`** (resultado de `git rev-list --left-right --count origin/release...origin/main` e do `git diff --stat`; se B > 0 ou o diff tiver arquivos, diga o que falta para sincronizar).
