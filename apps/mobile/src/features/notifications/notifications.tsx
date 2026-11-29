@@ -8,11 +8,14 @@ import { Avatar } from '@/components/avatar';
 import { peerOf } from '@/features/social/logic';
 import { useSocial } from '@/features/social/social';
 import { useUnread } from '@/features/social/unread';
+import { useSession } from '@/lib/session';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/theme/theme';
 import { radius, space } from '@/theme/tokens';
 import { avisoDate, avisosKey, fetchAvisos, liveAvisos, parseAvisosRead, unreadAvisos, withRead, type Aviso } from '@nacall/core/avisos';
+import { pendingNovidades } from '@nacall/core/novidades';
 import { ago, badgeText, previewOf } from '@nacall/core/unread';
+import { WhatsNewModal } from './whats-new';
 
 type NotificationsValue = { open: () => void; badge: number };
 const NotificationsContext = createContext<NotificationsValue | null>(null);
@@ -51,21 +54,41 @@ export function NotificationsProvider({ children }: PropsWithChildren) {
 
   const unseen = useMemo(() => (read ? unreadAvisos(read, avisos) : []), [read, avisos]);
 
-  const markSeen = useCallback(() => {
+  const markRead = useCallback((ids: string[]) => {
     setRead((prev) => {
-      const next = withRead(prev ?? [], unseen.map((a) => a.id));
+      const next = withRead(prev ?? [], ids);
       void AsyncStorage.setItem(avisosKey(me), JSON.stringify(next)).catch(() => undefined);
       return next;
     });
-  }, [me, unseen]);
+  }, [me]);
 
-  const close = useCallback(() => { setVisible(false); markSeen(); }, [markSeen]);
+  const close = useCallback(() => { setVisible(false); markRead(unseen.map((a) => a.id)); }, [markRead, unseen]);
+
+  // Janela "Novidades": abre sozinha com as novidades no ar que a pessoa ainda não viu (só as publicadas depois que a
+  // conta foi criada). Fechar marca como vistas na mesma lista do sino, então ela não volta a abrir com as mesmas.
+  const { session } = useSession();
+  const createdAt = session?.user.created_at;
+  // Sem efeito: a lista sai direto das não vistas; "Ver em destaque" troca por uma lista escolhida (manual).
+  const [manual, setManual] = useState<Aviso[] | null>(null);
+  const [slide, setSlide] = useState(0);
+  const pending = useMemo(() => (read && !visible ? pendingNovidades(avisos, read, createdAt) : []), [avisos, read, createdAt, visible]);
+  const slides = manual ?? pending;
+  const closeSlides = useCallback(() => { markRead(slides.map((a) => a.id)); setManual(null); setSlide(0); }, [markRead, slides]);
+  // "Ver em destaque" no sino: abre a janela com todas as novidades no ar, começando pela escolhida.
+  const openSlides = useCallback((id: string) => {
+    const all = [...avisos].sort((a, b) => a.date.localeCompare(b.date));
+    setVisible(false);
+    markRead(unseen.map((a) => a.id));
+    setManual(all);
+    setSlide(Math.max(0, all.findIndex((a) => a.id === id)));
+  }, [avisos, markRead, unseen]);
   const value = useMemo<NotificationsValue>(() => ({ open: () => setVisible(true), badge: total + unseen.length }), [total, unseen.length]);
 
   return (
     <NotificationsContext value={value}>
       {children}
-      <NotificationsSheet visible={visible} close={close} avisos={avisos} unseenIds={unseen.map((a) => a.id)} />
+      <NotificationsSheet visible={visible} close={close} avisos={avisos} unseenIds={unseen.map((a) => a.id)} highlight={openSlides} />
+      <WhatsNewModal slides={slides} index={slide} setIndex={setSlide} close={closeSlides} />
     </NotificationsContext>
   );
 }
@@ -86,7 +109,7 @@ export function BellButton() {
   );
 }
 
-function NotificationsSheet({ visible, close, avisos, unseenIds }: { visible: boolean; close: () => void; avisos: Aviso[]; unseenIds: string[] }) {
+function NotificationsSheet({ visible, close, avisos, unseenIds, highlight }: { visible: boolean; close: () => void; avisos: Aviso[]; unseenIds: string[]; highlight: (id: string) => void }) {
   const { tokens } = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -133,6 +156,9 @@ function NotificationsSheet({ visible, close, avisos, unseenIds }: { visible: bo
                   </View>
                   <Text style={{ color: tokens.muted, fontSize: 11 }}>{avisoDate(aviso.date)}</Text>
                   <Text style={{ color: tokens.text, fontSize: 13, lineHeight: 18 }}>{aviso.text}</Text>
+                  <Pressable accessibilityRole="button" accessibilityLabel={`Ver em destaque: ${aviso.title}`} hitSlop={8} onPress={() => highlight(aviso.id)} style={{ alignSelf: 'flex-start', marginTop: 4 }}>
+                    <Text style={{ color: tokens.accent, fontSize: 13, fontWeight: '800' }}>Ver em destaque</Text>
+                  </Pressable>
                 </View>
               </View>
             ))}
