@@ -56,7 +56,7 @@
         {
           "photosPermission": "O NACALL usa suas fotos para você escolher a foto de perfil e a capa.",
           "cameraPermission": "O NACALL usa a câmera só se você ligá-la na call.",
-          "microphonePermission": "O NACALL usa o microfone para você falar nas calls."
+          "microphonePermission": "O NACALL usa o microfone para você falar nas calls e gravar mensagens de áudio."
         }
       ],
       [
@@ -71,8 +71,14 @@
       [
         "@config-plugins/react-native-webrtc",
         {
-          "microphonePermission": "O NACALL usa o microfone para você falar nas calls.",
+          "microphonePermission": "O NACALL usa o microfone para você falar nas calls e gravar mensagens de áudio.",
           "cameraPermission": "O NACALL usa a câmera só se você ligá-la na call."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "O NACALL usa o microfone para você falar nas calls e gravar mensagens de áudio."
         }
       ]
     ],
